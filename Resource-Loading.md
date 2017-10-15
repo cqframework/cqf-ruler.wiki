@@ -148,4 +148,4 @@ There are 2 different methods of uploading resources using an HTTP client.
       ]
     }
     ```
-    As an example, POST this [bundle](https://github.com/DBCG/cqf-ruler/blob/master/src/main/resources/database-init-bundle.json) to http://measure.eval.kanvix.com/cqf-ruler/baseDstu3.    
+    As an example, POST this [bundle](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/main/resources/history/condition-bundle.json) to http://measure.eval.kanvix.com/cqf-ruler/baseDstu3.    
