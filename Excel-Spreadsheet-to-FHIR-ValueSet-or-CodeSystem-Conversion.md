@@ -12,7 +12,7 @@ Converts Excel spreadsheet of terminology information into FHIR ValueSets or Cod
     - -d - display column index (4)
     - -u - code system url column index (1) 
     - -cs - specify CodeSystem conversion (false)
-    - outDir - directory where files are saved (src/main/resources/valuesets/)
+    - -outDir - directory where files are saved (src/main/resources/valuesets/)
   - Example calls: 
 
     For ValueSet Conversion
