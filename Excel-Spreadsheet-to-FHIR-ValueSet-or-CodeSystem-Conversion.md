@@ -1,4 +1,4 @@
-Converts Excel spreadsheet of terminology information into FHIR ValueSets or CodeSystems.
+Command line tool that converts Excel spreadsheet of terminology information into FHIR ValueSets or CodeSystems.
 
 ## Usage
 - Build project: `mvn install`
