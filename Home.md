@@ -7,6 +7,6 @@ The CQF Ruler provides support for the following (visit pages in sidebar for mor
  - PlanDefinition [$apply](http://hl7.org/fhir/plandefinition-operations.html#12.14.10.1.1) operation
  - ActivityDefinition [$apply](http://hl7.org/fhir/activitydefinition-operations.html#12.13.10.1.1) operation
  - Narrative generation for selected resources
- - [Resource loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) (file->server and server->server)
+ - Resource loading (file->server and server->server)
  - Excel spreadsheet to FHIR ValueSet conversion
  - CQL Execution Service
