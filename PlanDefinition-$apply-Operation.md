@@ -5,10 +5,16 @@ The PlanDefinition [$apply](http://hl7.org/fhir/plandefinition-operations.html#a
   - Build project: `mvn install`
   - Spin up server: `mvn -Djetty.http.port=XXXX jetty:run`
   - Load the PlanDefinition and any resources it references.
-  - Make request: `http://localhost:8080/cqf-ruler/baseDstu3/PlanDefinition/ID/$apply`
+  - Make request: 
+    ```
+    http://localhost:8080/cqf-ruler/baseDstu3/PlanDefinition/ID/$apply
+    ```
 - Remotely
   - Load the PlanDefinition and any resources it references into http://measure.eval.kanvix.com/cqf-ruler/baseDstu3.
-  - Make request: `http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/PlanDefinition/ID/$apply`
+  - Make request: 
+    ```
+    http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/PlanDefinition/ID/$apply
+    ```
 
 ## Example
 - Load the following files into your local cqf-ruler implementation or the publicly available server:
