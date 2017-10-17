@@ -3,11 +3,14 @@
 The cqf-ruler currently supports the following hooks:
 - [medication-prescribe](http://cds-hooks.org/#medication-prescribe) 
 - [patient-view](http://cds-hooks.org/#patient-view)
-- TODO: [order-review](http://cds-hooks.org/#order-review)
+- [order-review](http://cds-hooks.org/#order-review)(TODO)
 
 ## Usage
 - Discovery url: `http://measure.eval.kanvix.com/cqf-ruler/cds-services`
-- CDS Request: ```http://measure.eval.kanvix.com/cqf-ruler/cds-services/{user defined cds service name}```
+- CDS Request: 
+  ```
+  http://measure.eval.kanvix.com/cqf-ruler/cds-services/{user defined cds service name}
+  ```
 
 ## Example
 TODO
