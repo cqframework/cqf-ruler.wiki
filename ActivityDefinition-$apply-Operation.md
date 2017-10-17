@@ -4,17 +4,17 @@ The ActivityDefinition $apply operation returns a resource, which is specified b
 - Locally
   - Build project: `mvn install`
   - Spin up server: `mvn -Djetty.http.port=XXXX jetty:run`
-  - Load the ActivityDefinition and any libraries it references.
+  - Load the ActivityDefinition and any resources it references.
   - Make request: `http://localhost:8080/cqf-ruler/baseDstu3/ActivityDefinition/ID/$apply`
 - Remotely
-  - Load the ActivityDefinition and any libraries it references into http://measure.eval.kanvix.com/cqf-ruler/baseDstu3.
+  - Load the ActivityDefinition and any resources it references into http://measure.eval.kanvix.com/cqf-ruler/baseDstu3.
   - Make request: `http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/ActivityDefinition/ID/$apply`
 
 ## Example
 - Load the following files into your local cqf-ruler implementation or the publicly available server:
   - [Library](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/test/resources/org/opencds/cqf/activitydefinition-apply-library.json)
   - [ActivityDefinition](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/test/resources/org/opencds/cqf/activitydefinition-apply.json)
-- GET `http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/ActivityDefinition/ad-apply-example/$apply`
+- GET `[Base]/ActivityDefinition/ad-apply-example/$apply`
 - You should get the following response:
   ```
   {
