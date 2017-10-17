@@ -8,9 +8,12 @@ The ActivityDefinition $apply operation returns a resource, which is specified b
   - Make request: `http://localhost:8080/cqf-ruler/baseDstu3/ActivityDefinition/ID/$apply`
 - Remotely
   - Load the ActivityDefinition and any resources it references into http://measure.eval.kanvix.com/cqf-ruler/baseDstu3.
-  - Make request: `http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/ActivityDefinition/ID/$apply`
+  - Make request: 
+    ```
+    http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/ActivityDefinition/ID/$apply
+    ```
 
-## Example
+## Example 
 - Load the following files into your local cqf-ruler implementation or the publicly available server:
   - [Library](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/test/resources/org/opencds/cqf/activitydefinition-apply-library.json)
   - [ActivityDefinition](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/test/resources/org/opencds/cqf/activitydefinition-apply.json)
