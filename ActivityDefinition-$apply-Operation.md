@@ -1,4 +1,4 @@
-The ActivityDefinition $apply operation returns a resource, which is specified by the ActivityDefinition. In addition, any dynamicValues are resolved and populated in the resource.
+The ActivityDefinition $apply operation returns a resource, which is specified by the ActivityDefinition.kind property. In addition, any dynamicValues are resolved and populated in the returned resource.
 
 ## Usage
 - Locally
