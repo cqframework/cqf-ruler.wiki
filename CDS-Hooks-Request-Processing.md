@@ -7,7 +7,7 @@ The cqf-ruler currently supports the following hooks:
 
 ## Usage
 - Discovery url: `http://measure.eval.kanvix.com/cqf-ruler/cds-services`
-- CDS Request: `http://measure.eval.kanvix.com/cqf-ruler/cds-services/{user defined cds service name}`
+- CDS Request: ```http://measure.eval.kanvix.com/cqf-ruler/cds-services/{user defined cds service name}```
 
 ## Example
 TODO
