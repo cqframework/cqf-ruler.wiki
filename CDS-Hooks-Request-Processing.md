@@ -17,7 +17,10 @@ The cqf-ruler currently supports the following hooks:
 - Visit http://sandbox.cds-hooks.org
 - Change Patient to Patient-12214
 - Click Add CDS Service from the CDS Services dropdown. 
-  - Use the following discovery endpoint: ```http://measure.eval.kanvix.com/cqf-ruler/cds-services```
+  - Use the following discovery endpoint: 
+    ```
+    http://measure.eval.kanvix.com/cqf-ruler/cds-services
+    ```
 - Click the Rx View button
 - Select a medication in the Rx View
   - Try Oxycodone Hydrochloride 10 mg for a warning or Oxycodone Hydrochloride 5 mg for success.
