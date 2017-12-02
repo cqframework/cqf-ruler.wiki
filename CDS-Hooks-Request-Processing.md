@@ -12,7 +12,26 @@ The cqf-ruler currently supports the following hooks:
   http://measure.eval.kanvix.com/cqf-ruler/cds-services/{user defined cds service name}
   ```
 
-## Example
+## PlanDefinition to CarePlan to CDS Cards
+\* For CarePlan: action.reference == RequestGroup
+
+| PlanDefinition                                   | CarePlan                                       | CDS Card                 | Dynamic | Path               |
+| ------------------------------------------------ | ---------------------------------------------- | ------------------------ | ------- | ------------------ |
+| action.title                                     | RequestGroup.action.title                      | summary                  | No      | N/A                |
+| action.dynamicValue                              | RequestGroup.action.title                      | summary                  | Yes     | action.title       |
+| action.description                               | RequestGroup.action.description                | detail                   | No      | N/A                |
+| action.dynamicValue                              | RequestGroup.action.description                | detail                   | Yes     | action.description |
+| action.dynamicValue                              | RequestGroup.action.extension                  | indicator                | Yes     | action.extension   |
+| action.documentation.display                     | RequestGroup.action.documentation.display      | source.label             | No      | N/A                |
+| action.documentation.url                         | RequestGroup.action.documentation.url          | source.url               | No      | N/A                |
+| action.documentation.document.url                | RequestGroup.action.documentation.document.url | source.label             | No      | N/A                |
+| action.label                                     | RequestGroup.action.label                      | suggestions.label        | No      | N/A                |
+| ?                                                | ?                                              | suggestions.uuid         | No      | N/A                |
+| action.type                                      | RequestGroup.action.type                       | suggestions.actions.type | No      | N/A                |
+| action.definition.ActivityDefinition.description | RequestGroup.action.resource.display           | suggestions.actions.description | No      | N/A                |
+| action.definition.ActivityDefinition - $apply    | RequestGroup.action.resource.reference         | suggestions.actions.resource | Yes      | N/A                |
+
+## Example Using the CDS Hooks Sandbox
 ### Run CDC Opioid Guidance from CDS Sandbox
 - Visit http://sandbox.cds-hooks.org
 - Change Patient to Patient-12214
