@@ -14,7 +14,7 @@ The cqf-ruler currently supports the following hooks:
 
 ## PlanDefinition to CarePlan to CDS Cards
 
-In previous implementations for CDS Hooks request resolution, standardized CQL expressions were used to populate the CDS Card elements. That approach does not scale for more complex operations where multiple cards are returned. In an effort to provide more robust support for CDS Hooks requests, the request's PlanDefinition will go through a specialized $apply operation, which predominately uses the RequestGroup reference within a CarePlan to store CDS Card elements. The table below identifies which elements from the PlanDefinition are mapped to CDS Card elements, some of which may be dynamically resolved using dynamicValues (use the path value in the right-most column to specify which element to resolve) or an $apply operation.
+In previous implementations for CDS Hooks request resolution, standardized CQL expressions were used to populate the CDS Card elements. That approach does not scale for more complex operations where multiple cards are returned. In an effort to provide more robust support for CDS Hooks requests, the request's PlanDefinition will go through a specialized $apply operation, which predominately uses the RequestGroup reference within a CarePlan to store CDS Card elements. The table below identifies which elements from the PlanDefinition are mapped to CDS Card elements, some of which may be dynamically resolved using dynamicValues (use the path value in the right-most column to specify which element to resolve) or an ActivityDefinition $apply operation.
 
 \* For CarePlan: activity.reference == RequestGroup
 
