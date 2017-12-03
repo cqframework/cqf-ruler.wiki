@@ -37,6 +37,223 @@ In previous implementations for CDS Hooks request resolution, standardized CQL e
 | relatedArtifact.url                                 | RequestGroup.extension.valueAttachment.url     | links.url                    | No      | N/A                   |
 | relatedArtifact.extension.valueString                                 | RequestGroup.extension.valueAttachment.extension.valueString     | links.type                    | No      | N/A                   |
 
+### Diabetes Management Example
+Load the following [Bundle](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/test/resources/org/opencds/cqf/cds-diabetes-management-bundle.json) into your local Ruler instance. Let's look at the PlanDefinition that guides the diabetes management use case:
+```
+{
+  "resourceType": "PlanDefinition",
+  "id": "diabetes-management",
+  "status": "draft",
+  "library": {
+    "reference": "Library/patient-view"
+  },
+  "action": [
+    {
+      "condition": [
+        {
+          "kind": "applicability",
+          "language": "text/cql",
+          "expression": "Has Diabetes"
+        }
+      ],
+      "action": [
+        {
+          "condition": [
+            {
+              "kind": "applicability",
+              "language": "text/cql",
+              "expression": "Has Abnormal Creatinine"
+            }
+          ],
+          "dynamicValue": [
+            {
+              "path": "action.title",
+              "expression": "AbnormalCreatinineSummary"
+            },
+            {
+              "path": "action.description",
+              "expression": "AbnormalCreatinineDetail"
+            },
+            {
+              "path": "activity.extension",
+              "expression": "AbnormalCreatinineIndicator"
+            }
+          ]
+        },
+        {
+          "condition": [
+            {
+              "kind": "applicability",
+              "language": "text/cql",
+              "expression": "Has Abnormal HbA1C"
+            }
+          ],
+          "dynamicValue": [
+            {
+              "path": "action.title",
+              "expression": "AbnormalHbA1CSummary"
+            },
+            {
+              "path": "action.description",
+              "expression": "AbnormalHbA1CDetail"
+            },
+            {
+              "path": "activity.extension",
+              "expression": "AbnormalHbA1CIndicator"
+            }
+          ]
+        },
+        {
+          "condition": [
+            {
+              "kind": "applicability",
+              "language": "text/cql",
+              "expression": "Has Abnormal LDL"
+            }
+          ],
+          "dynamicValue": [
+            {
+              "path": "action.title",
+              "expression": "AbnormalLDLSummary"
+            },
+            {
+              "path": "action.description",
+              "expression": "AbnormalLDLDetail"
+            },
+            {
+              "path": "activity.extension",
+              "expression": "AbnormalLDLIndicator"
+            }
+          ]
+        },
+        {
+          "condition": [
+            {
+              "kind": "applicability",
+              "language": "text/cql",
+              "expression": "Has Abnormal MicroalbCr"
+            }
+          ],
+          "dynamicValue": [
+            {
+              "path": "action.title",
+              "expression": "AbnormalMicroalbCrSummary"
+            },
+            {
+              "path": "action.description",
+              "expression": "AbnormalMicroalbCrDetail"
+            },
+            {
+              "path": "activity.extension",
+              "expression": "AbnormalMicroalbCrIndicator"
+            }
+          ]
+        },
+        {
+          "condition": [
+            {
+              "kind": "applicability",
+              "language": "text/cql",
+              "expression": "Has Abnormal Foot Exam"
+            }
+          ],
+          "dynamicValue": [
+            {
+              "path": "action.title",
+              "expression": "AbnormalFootExamSummary"
+            },
+            {
+              "path": "action.description",
+              "expression": "AbnormalFootExamDetail"
+            },
+            {
+              "path": "activity.extension",
+              "expression": "AbnormalFootExamIndicator"
+            }
+          ]
+        },
+        {
+          "condition": [
+            {
+              "kind": "applicability",
+              "language": "text/cql",
+              "expression": "Has Abnormal Eye Exam"
+            }
+          ],
+          "dynamicValue": [
+            {
+              "path": "action.title",
+              "expression": "AbnormalEyeExamSummary"
+            },
+            {
+              "path": "action.description",
+              "expression": "AbnormalEyeExamDetail"
+            },
+            {
+              "path": "activity.extension",
+              "expression": "AbnormalEyeExamIndicator"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+This example is simply checking for an abnormal result for several common diabetes tests and procedures and reporting the details dynamically. Use the following request:
+```
+POST 
+{
+  "hookInstance": "d1577c69-dfbe-44ad-ba6d-3e05e953b2ea",
+  "fhirServer": "http://localhost:8080/cqf-ruler/baseDstu3",
+  "hook": "patient-view",
+  "user": "Practitioner/example",
+  "context": [],
+  "patient": "Patient/Patient-276",
+  "prefetch": {}
+}
+```
+
+Which should result in the following response:
+```
+{
+  "cards": [
+    {
+      "summary": "Abnormal Creatinine level detected in most recent lab results",
+      "indicator": "warning",
+      "detail": "The Creatinine level of 122umol/L in the most recent lab is considered abnormal"
+    },
+    {
+      "summary": "Abnormal HbA1C level detected in most recent lab results",
+      "indicator": "warning",
+      "detail": "The HbA1C level of 15.2mmol/L in the most recent lab is considered abnormal"
+    },
+    {
+      "summary": "Abnormal LDL cholesterol level detected in most recent lab results",
+      "indicator": "warning",
+      "detail": "The LDL cholesterol level of 189mg/dL in the most recent lab is considered abnormal"
+    },
+    {
+      "summary": "Abnormal Microalbumin/Creatinine ratio detected in most recent lab results",
+      "indicator": "warning",
+      "detail": "The Microalbumin/Creatinine ratio of 35mcg/mg in the most recent lab is considered abnormal"
+    },
+    {
+      "summary": "Abnormal Foot Exam detected in most recent lab results",
+      "indicator": "warning",
+      "detail": "The Foot Exam resulted in the following abnormality: Non-pressure chronic ulcer of other part of unspecified foot with unspecified severity"
+    },
+    {
+      "summary": "Abnormal Eye Exam detected in most recent lab results",
+      "indicator": "warning",
+      "detail": "The Eye Exam resulted in the following abnormality: Non-pressure chronic ulcer of other part of unspecified foot with unspecified severity"
+    }
+  ]
+}
+
+```
+
 ## Example Using the CDS Hooks Sandbox
 ### Run CDC Opioid Guidance from CDS Sandbox
 - Visit http://sandbox.cds-hooks.org
