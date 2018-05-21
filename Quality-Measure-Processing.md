@@ -8,4 +8,4 @@ Quality measure processing, part of [FHIR's Quality Reporting](http://hl7.org/fh
 ### Request Format
 {} - required, () - optional
 
-`{BASE}/Measure/{measureID}/$evaluate-measure?{patient=patientID}&{periodStart=StartDate}&{periodEnd=EndDate}&(source=URL of Terminology provider)&(user=username for provider auth)&(pass=password for provider auth)`
+`{BASE}/Measure/{measureID}/$evaluate-measure?(patient=patientID | practitioner=practitionerId)&(reportType=patient | reportType=patient-list | reportType=population)&{periodStart=StartDate}&{periodEnd=EndDate}&(source=URL of Terminology provider)&(user=username for provider auth)&(pass=password for provider auth)`
