@@ -10,6 +10,7 @@ The bulk data export API has the following steps:
 1. [File Request](https://github.com/smart-on-fhir/fhir-bulk-data-docs/blob/master/export.md#file-request) is handled by selecting the links provided in the Complete Status response body, which will download the exported data.
 
 To export data for all patients: `{base}/Patient/$export`
+
 To export data for a group of patients: `{base}/Group/{id}/$export`
 
 TODO: Link to test in test suite repo once finished
