@@ -1,4 +1,4 @@
-Quality measure processing, part of [FHIR's Quality Reporting](http://hl7.org/fhir/cqif/cqif-quality-reporting.html) use case, provides the means for [evaluating quality measures](http://build.fhir.org/ig/cqframework/payerextract/implementation-documentation.html). 
+Quality measure processing, part of [FHIR's Quality Reporting](http://build.fhir.org/clinicalreasoning-quality-reporting.html#14.6) use case, provides the means for [evaluating quality measures](http://build.fhir.org/clinicalreasoning-quality-reporting.html#invoking-measures). 
 
 ## Usage
  - Build project: `mvn install`
