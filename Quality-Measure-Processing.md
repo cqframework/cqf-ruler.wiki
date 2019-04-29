@@ -14,7 +14,7 @@ Quality measure processing, part of [FHIR's Quality Reporting](http://build.fhir
 
 The following example screening measures can be found in the [Quality Measure Implementation Guide](http://build.fhir.org/ig/HL7/cqf-measures/index.html).
 
-### Breast Cancer Screening (BCS)
+### Breast Cancer Screening (EXM125)
 For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/pages/cql/EXM125_FHIR-7.2.000.cql)
 
 Steps to run:
@@ -27,7 +27,7 @@ Steps to run:
 
 TODO: Add link to test in the test suite repository when added
 
-### Colorectal Cancer Screening (CCS)
+### Colorectal Cancer Screening (EXM130)
 For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/pages/cql/EXM130_FHIR-7.2.000.cql)
 
 Steps to run:
@@ -40,7 +40,7 @@ Steps to run:
 
 TODO: Add link to test in the test suite repository when added
 
-### Cervical Cancer Screening (CCS)
+### Cervical Cancer Screening (EXM124)
 For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/pages/cql/EXM124_FHIR-7.2.000.cql)
 
 Steps to run:
