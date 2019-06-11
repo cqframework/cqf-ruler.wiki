@@ -14,7 +14,7 @@ The Measure resource specifies the CQL expressions to use for the various popula
 
 For the numerator, the measure is looking for the presence of a mammography procedure. This is determined by looking for procedures that have a code in a value set of known mammography procedure codes:
 
-[Mammography Valueset](https://connectathon22.alphora.com/cqf-ruler/baseDstu3/ValueSet/2.16.840.1.113883.3.464.1004.1168)
+[Mammography Valueset](http://connectathon22.alphora.com/cqf-ruler/baseDstu3/ValueSet/2.16.840.1.113883.3.464.1004.1168)
 
 This value set is available from terminology servers, and can also be loaded locally for offline evaluation. The request for procedures in this value set for this patient returns no results:
 
