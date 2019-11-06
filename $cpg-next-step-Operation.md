@@ -3,7 +3,8 @@ The focus of the cpg-next-step operation is to provide clinical decision support
 
 ## Usage
 POST {fhirServerBase}/QuestionnaireResponse/$cpg-next-step
-BODY: { "resourceType": "QuestionnaireResponse", "status": "in-progress", "questionnaire": "Questionnaire/<questionnaireId>", ... }
+
+BODY: ```{ "resourceType": "QuestionnaireResponse", "status": "in-progress", "questionnaire": "Questionnaire/<questionnaireId>", ... }```
 
 <questionnaireId> - The id of the Questionnaire that you would like to complete. (A Questionnaire Resource with this id must exist on the server)
 
