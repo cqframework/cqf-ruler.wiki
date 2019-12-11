@@ -24,11 +24,11 @@ In this measure, the numerator is looking for a mammography procedure. Again, th
 
 It is a best-practice in value set development to draw codes from a single code system, rather than multiple code systems, and then use a "grouping" value set to bring multiple code systems together.
 
-The query for Procedure for this patient in the Mammography value set returns results:
+The query for Procedure for this patient in the Mammography value set returns no results:
 
 [Procedure in Mammography](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Procedure?patient=denmom-cms-124-stu3&code:in=2.16.840.1.113883.3.464.1003.108.12.1018)
 
-As a result, the patient is in the numerator, as shown in the result of the BCS evaluation:
+As a result, the patient is not in the numerator, as shown in the result of the BCS evaluation:
 
 [BCS Measure Evaluation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm125-FHIR3/$evaluate-measure?patient=denom-cms-124-stu3&periodStart=2019-01&periodEnd=2019-12)
 
