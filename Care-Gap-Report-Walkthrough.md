@@ -20,7 +20,7 @@ Here again, the Measure resource identifies CQL expressions that define the popu
 
 In this measure, the numerator is looking for a mammography procedure. Again, the measure uses a value set to identify known codes identifying mammography procedures. Note the use of a "grouping" value set here:
 
-[Cervical Cytology Valueset](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1018)
+[Mammography Valueset](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1018)
 
 It is a best-practice in value set development to draw codes from a single code system, rather than multiple code systems, and then use a "grouping" value set to bring multiple code systems together.
 
