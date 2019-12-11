@@ -1,28 +1,30 @@
 This quality evaluation walkthrough will use the following test patient:
 
-[Patient-411](http://connectathon22.alphora.com/cqf-ruler/baseDstu3/Patient/Patient-411)
+[denom-cms124-stu3](https://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Patient/denom-cms124-stu3)
 
-First, take a look at the Breast Cancer Screening measure definition as loaded in the server:
+First, take a look at the Cervical Cancer Screening measure definition as loaded in the server:
 
-[Breast Cancer Screening Measure](http://connectathon22.alphora.com/cqf-ruler/baseDstu3/Measure/measure-bcs)
+[Cervical Cancer Screening Measure](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm124-FHIR3)
 
 The Measure resource specifies the CQL expressions to use for the various population criteria, providing the structure for the measure:
 
-[Initial Population](https://github.com/cqframework/hedis-ig/blob/master/pages/cql/stu3/bcs-logic.cql#L83)
+[Initial Population](https://github.com/DBCG/connectathon/blob/master/fhir3/cql/EXM124_FHIR3-7.2.000.cql#L103)
 
-[Numerator](https://github.com/cqframework/hedis-ig/blob/master/pages/cql/stu3/bcs-logic.cql#L107)
+[Denominator](https://github.com/DBCG/connectathon/blob/master/fhir3/cql/EXM124_FHIR3-7.2.000.cql#L60)
 
-For the numerator, the measure is looking for the presence of a mammography procedure. This is determined by looking for procedures that have a code in a value set of known mammography procedure codes:
+[Numerator](https://github.com/DBCG/connectathon/blob/master/fhir3/cql/EXM124_FHIR3-7.2.000.cql#L56)
 
-[Mammography Valueset](http://connectathon22.alphora.com/cqf-ruler/baseDstu3/ValueSet/2.16.840.1.113883.3.464.1004.1168)
+For the numerator, the measure is looking for the presence of at least one of several types of qualifying tests. For example, evidence of a pap test. This is determined by looking for procedures that have a code in a value set of known pap test result codes:
+
+[Pap Test Valueset](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1017)
 
 This value set is available from terminology servers, and can also be loaded locally for offline evaluation. The request for procedures in this value set for this patient returns no results:
 
-[Procedure in the mammography value set](http://connectathon22.alphora.com/cqf-ruler/baseDstu3/Procedure?patient=Patient-411&code:in=2.16.840.1.113883.3.464.1004.1168)
+[Procedure in the pap test value set](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Procedure?patient=denom-cms124-stu3&code:in=2.16.840.1.113883.3.464.1003.108.12.1017)
 
 As a result, the patient is in the numerator, as seen in the result of evaluating the measure:
 
-[BCS Measure Evaluation](http://connectathon22.alphora.com/cqf-ruler/baseDstu3/Measure/measure-bcs/$evaluate-measure?patient=Patient-411&periodStart=2018-01-01&periodEnd=2018-12-31)
+[CCS Measure Evaluation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm124-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
 
 To evaluate the measure for the entire population available on the server, omit the patient parameter:
 
