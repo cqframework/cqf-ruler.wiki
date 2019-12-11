@@ -28,5 +28,5 @@ As a result, the patient is in the numerator, as seen in the result of evaluatin
 
 To evaluate the measure for the entire population available on the server, omit the patient parameter:
 
-[BCS Measure Evaluation - Population](http://connectathon22.alphora.com/cqf-ruler/baseDstu3/Measure/measure-bcs/$evaluate-measure?periodStart=2018-01-01&periodEnd=2018-12-31) (NOTE: This can take some time...)
+[CCS Measure Evaluation - Population](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm124-FHIR3/$evaluate-measure?periodStart=2019-01&periodEnd=2019-12) (NOTE: This can take some time...)
 
