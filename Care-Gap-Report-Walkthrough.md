@@ -1,50 +1,44 @@
 This walkthrough builds on the [Quality Measure Evaluation Walkthrough](Quality-Measure-Evaluation-Walkthrough), using the same patient:
 
-[Patient-1153](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/Patient/Patient-1153)
+[denom-cms124-stu3](https://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Patient/denom-cms124-stu3)
 
 
-And the same BCS Measure Evaluation Result:
+And the same CCS Measure Evaluation Result:
 
-[BCS Measure Evaluation](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/Measure/measure-bcs/$evaluate-measure?patient=Patient-1153&periodStart=2017-01&periodEnd=2017-12)
-
+[CCS Measure Evaluation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm124-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
 
 Consider another Preventive Care and Screening Measure:
 
-[Cervical Cancer Screening](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/Measure/measure-ccs)
-
+[Breast Cancer Screening](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm125-FHIR3)
 
 Here again, the Measure resource identifies CQL expressions that define the population criteria for the measure:
 
-[Initial Population](https://github.com/cqframework/hedis-ig/blob/master/pages/cql/ccs-logic.cql#L97)
+[Initial Population](https://github.com/DBCG/connectathon/blob/master/fhir3/cql/EXM125_FHIR3-7.2.000.cql#L108)
 
+[Denominator](https://github.com/DBCG/connectathon/blob/master/fhir3/cql/EXM125_FHIR3-7.2.000.cql#L54)
 
-[Numerator](https://github.com/cqframework/hedis-ig/blob/master/pages/cql/ccs-logic.cql#L247)
+[Numerator](https://github.com/DBCG/connectathon/blob/master/fhir3/cql/EXM125_FHIR3-7.2.000.cql#L94)
 
+In this measure, the numerator is looking for a mammography procedure. Again, the measure uses a value set to identify known codes identifying mammography procedures. Note the use of a "grouping" value set here:
 
-In this measure, the numerator is looking for a cervical cytology test. Again, the measure uses a value set to identify known codes identifying cervical cytology tests or procedures. Note the use of a "grouping" value set here:
-
-[Cervical Cytology Valueset](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/ValueSet/2.16.840.1.113883.3.464.1004.1208)
+[Cervical Cytology Valueset](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1018)
 
 It is a best-practice in value set development to draw codes from a single code system, rather than multiple code systems, and then use a "grouping" value set to bring multiple code systems together.
 
-The query for DiagnosticReport for this patient in the Cervical Cytology value set returns results:
+The query for Procedure for this patient in the Mammography value set returns results:
 
-[Diagnostic Report in Cervical Cytology Valueset](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/DiagnosticReport?patient=Patient-1153&code:in=2.16.840.1.113883.3.464.1004.1208)
+[Procedure in Mammography](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Procedure?patient=denmom-cms-124-stu3&code:in=2.16.840.1.113883.3.464.1003.108.12.1018)
 
+As a result, the patient is in the numerator, as shown in the result of the BCS evaluation:
 
-As a result, the patient is in the numerator, as shown in the result of the CCS evaluation:
-
-
-[CCS Measure Evaluation](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/Measure/measure-ccs/$evaluate-measure?patient=Patient-1153&periodStart=2017-01&periodEnd=2017-12)
-
+[BCS Measure Evaluation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm125-FHIR3/$evaluate-measure?patient=denom-cms-124-stu3&periodStart=2019-01&periodEnd=2019-12)
 
 Both of these measures, BCS and CCS, are "Preventive Care and Screening" measures, as indicated with the "topic" element in each Measure. We can search for all measures in this category:
 
-
-[Preventive Care and Screening Measures](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/Measure?topic:text=Preventive%20Care%20and%20Screening)
+[Preventive Care and Screening Measures](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure?topic:text=Preventive%20Care%20and%20Screening)
 
 Which is what the $care-gaps operation does:
 
-[Care Gaps Operation](http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/Measure/$care-gaps?patient=Patient-1153&topic=Preventive%20Care%20and%20Screening&periodStart=2017-01&periodEnd=2017-12)
+[Care Gaps Operation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/$care-gaps?patient=denom-cms-124-stu3&topic=Preventive%20Care%20and%20Screening&periodStart=2019-01&periodEnd=2019-12)
 
 The result of this operation is a document containing an entry for each Measure where the patient is, according to the improvement notation for the measure, outside of the measure. In this case, the improvement notation for both measures is positive, so if the patient is _not_ in the numerator, it represents a gap in care, and the report includes the entry.
