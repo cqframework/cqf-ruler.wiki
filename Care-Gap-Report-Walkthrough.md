@@ -2,7 +2,6 @@ This walkthrough builds on the [Quality Measure Evaluation Walkthrough](Quality-
 
 [denom-cms124-stu3](https://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Patient/denom-cms124-stu3)
 
-
 And the same CCS Measure Evaluation Result:
 
 [CCS Measure Evaluation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm124-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
