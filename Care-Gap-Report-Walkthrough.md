@@ -26,11 +26,11 @@ It is a best-practice in value set development to draw codes from a single code 
 
 The query for Procedure for this patient in the Mammography value set returns no results:
 
-[Procedure in Mammography](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Procedure?patient=denmom-cms-124-stu3&code:in=2.16.840.1.113883.3.464.1003.108.12.1018)
+[Procedure in Mammography](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Procedure?patient=denom-cms124-stu3&code:in=2.16.840.1.113883.3.464.1003.108.12.1018)
 
 As a result, the patient is not in the numerator, as shown in the result of the BCS evaluation:
 
-[BCS Measure Evaluation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm125-FHIR3/$evaluate-measure?patient=denom-cms-124-stu3&periodStart=2019-01&periodEnd=2019-12)
+[BCS Measure Evaluation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/measure-exm125-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
 
 Both of these measures, BCS and CCS, are "Preventive Care and Screening" measures, as indicated with the "topic" element in each Measure. We can search for all measures in this category:
 
@@ -38,6 +38,6 @@ Both of these measures, BCS and CCS, are "Preventive Care and Screening" measure
 
 Which is what the $care-gaps operation does:
 
-[Care Gaps Operation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/$care-gaps?patient=denom-cms-124-stu3&topic=Preventive%20Care%20and%20Screening&periodStart=2019-01&periodEnd=2019-12)
+[Care Gaps Operation](http://cqm-sandbox.alphora.com/cqf-ruler-dstu3/fhir/Measure/$care-gaps?patient=denom-cms124-stu3&topic=Preventive%20Care%20and%20Screening&periodStart=2019-01&periodEnd=2019-12)
 
 The result of this operation is a document containing an entry for each Measure where the patient is, according to the improvement notation for the measure, outside of the measure. In this case, the improvement notation for both measures is positive, so if the patient is _not_ in the numerator, it represents a gap in care, and the report includes the entry.
