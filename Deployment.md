@@ -1,15 +1,18 @@
 ## Jetty
 The CQF Ruler is packaged with an embedded Jetty server, which can be easily started using the [Maven Jetty plugin](https://www.eclipse.org/jetty/documentation/9.4.x/jetty-maven-plugin.html). The simplest example of spinning up the Jetty server can be done with the following command:
 
-`mvn jetty:run`
+ - `mvn jetty:run -am --projects cqf-ruler-dstu3`
+   - Starts embedded Jetty server accessible at base URL `http://localhost:8080/cqf-ruler-dstu3/`
 
-After running that command the CQF Ruler will be available at the default endpoint: `http://localhost:8080/cqf-ruler`. You can change the port with the `jetty.http.port` property:
+For R4 use `mvn jetty:run -am --projects cqf-ruler-r4`
 
-`mvn -Djetty.http.port=8081 jetty:run`
+After running that command the CQF Ruler will be available at the default endpoint: `http://localhost:8080/cqf-ruler-dstu3` or `http://locahost:8080/cqf-ruler-r4`. You can change the port with the `jetty.http.port` property:
+
+`mvn -Djetty.http.port=8081 jetty:run -am --projects cqf-ruler-r4`
 
 It is possible to customize the endpoint using the `protocolAndHost` maven property:
 
-`mvn -DprotocolAndHost=http://measure.eval.kanvix.com jetty:run` 
+`mvn -DprotocolAndHost=http://measure.eval.kanvix.com jetty:run -am --projects cqf-ruler-r4` 
 
 ## Tomcat
 Build the CQF Ruler:
