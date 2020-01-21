@@ -38,8 +38,10 @@ The CQF Ruler is also available in the form of a Linux Docker container that con
 
 With a Docker instance installed that supports Linux containers (see the Docker documentation [here](https://docs.docker.com) for installation instructions), you can get and install the container by issuing the following Docker commands at the command line:
 
+```
 docker pull contentgroup/cqf-ruler
 docker run -p 8080:8080 contentgroup/cqf-ruler
+```
 
 This should pull the latest version of the container - contentgroup/cqf-ruler - and start the instance with the CQF Ruler being exposed on port 8080. 
 
