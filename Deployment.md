@@ -36,7 +36,7 @@ JAVA_OPTS=-DprotocolAndHost=http://localhost:8080 -Ddstu3Path=cqf-ruler/baseDstu
 ## Docker
 The CQF Ruler is also available in the form of a Linux Docker container that contains an instance of the CQF Ruler running in a Jetty server. This is a publicly available container - contentgroup/cqf-ruler. 
 
-With a Docker instance installed that supports Linux containers (see the Docker documentation [here](https://docs.docker.com) for installation instructions), you can get and install the container by issuing the following Docker commands at the command line:
+With a Docker instance installed that supports Linux containers (see the Docker documentation [here](https://docs.docker.com) for installation instructions), you can install and run the container by issuing the following Docker commands at the command line:
 
 ```
 docker pull contentgroup/cqf-ruler
