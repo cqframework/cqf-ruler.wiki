@@ -1,12 +1,38 @@
+## General Configuration
+The cqf-ruler generally reuses the hapi.properties file from the HAPI FHIR server for application configuration. There's some documentation of that file available in the README of [HAPI FHIR JPA Server Starter Project](https://github.com/hapifhir/hapi-fhir-jpaserver-starter).
+
+Each distribution of the cqf-ruler includes an embedded default hapi.properties that will start up the server at `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4` depending on whether you are using the DSTU3 or R4 version of the cqf-ruler.
+
+If you need to change the properties of the server, such as changing the base url, create a custom hapi.properties file with the appropriate configuration. Then edit your JAVA_OPTIONS to include:
+
+`-Dhapi.properties=/some/custom/directory/hapi.properties`
+
+This will cause the cqf-ruler to use the custom properties you set. If, for example, you are using a server to run the ruler at `http://my.example.org/cqf-ruler-dstu3/fhir`, create a hapi.properties containing the following:
+
+```bash
+# This is the address that the FHIR server will report as its own address.
+# If this server will be deployed (for example) to an internet accessible
+# server, put the DNS name of that server here.
+server_address=http://my.example.org/cqf-ruler-dstu3/fhir/
+```
+
+Then run the cqf-ruler with JAVA_OPTS=-Dhapi.properties=/some/custom/directory/hapi.properties
+
+_**NOTE:**_ The hapi.properties file only configures the cqf-ruler application. Your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
+
 ## Jetty
 The CQF Ruler is packaged with an embedded Jetty server, which can be easily started using the [Maven Jetty plugin](https://www.eclipse.org/jetty/documentation/9.4.x/jetty-maven-plugin.html). The simplest example of spinning up the Jetty server can be done with the following command:
 
- - `mvn jetty:run -am --projects cqf-ruler-dstu3`
-   - Starts embedded Jetty server accessible at base URL `http://localhost:8080/cqf-ruler-dstu3/fhir`
+DSTU3:
+ -`mvn jetty:run -am --projects cqf-ruler-dstu3`
 
-For R4 use `mvn jetty:run -am --projects cqf-ruler-r4`
+R4:
+ -`mvn jetty:run -am --projects cqf-ruler-r4`
 
-After running that command the CQF Ruler will be available at the default endpoint: `http://localhost:8080/cqf-ruler-dstu3/fhir` or `http://locahost:8080/cqf-ruler-r4/fhir`. You can change the port with the `jetty.http.port` property:
+
+After running that command the CQF Ruler will be available at the default endpoint: `http://localhost:8080/cqf-ruler-dstu3/fhir` or `http://locahost:8080/cqf-ruler-r4/fhir`.
+
+You can change the port with the `jetty.http.port` property:
 
 `mvn -Djetty.http.port=8081 jetty:run -am --projects cqf-ruler-r4`
 
@@ -19,7 +45,7 @@ Build the CQF Ruler:
 
 `mvn -DskipTests package`
 
-Following the execution of that command, a two war files (cqf-ruler-dstu3.war and cqf-ruler-r4.war) will be available within the target directories of the cqf-ruler-dstu3 and cqf-ruler-r4 modules. Drop one (according to the FHIR version you require) or both war files into and start your Tomcat instance. The CQF Ruler will be available at the default endpoint(s): `http://localhost:8080/cqf-ruler-dstu3` and `http://localhost:8080/cqf-ruler-r4` .
+Following the execution of that command, a two war files (cqf-ruler-dstu3.war and cqf-ruler-r4.war) will be available within the target directories of the cqf-ruler-dstu3 and cqf-ruler-r4 modules. Drop one (according to the FHIR version you require) or both war files into the "webapps" directory and start your Tomcat instance. The CQF Ruler will be available at the default endpoint(s): `http://localhost:8080/cqf-ruler-dstu3/fhir` and `http://localhost:8080/cqf-ruler-r4/fhir`.
 
 Customizing the endpoint requires an additional configuration step to set the required system properties. The configuration step requires creating a setenv.sh (setenv.bat for Windows) file in the {TOMCAT_HOME}/bin directory with the system properties defined. The following is an example for Mac/Linux:
 
