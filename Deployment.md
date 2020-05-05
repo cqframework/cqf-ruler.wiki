@@ -61,7 +61,7 @@ Following the execution of that command, a two war files (cqf-ruler-dstu3.war an
 Customizing the endpoint requires an additional configuration step to set the required system properties. The configuration step requires creating a setenv.sh (setenv.bat for Windows) file in the {TOMCAT_HOME}/bin directory with the system properties defined. The following is an example for Mac/Linux:
 
 ```
-CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.propeties
+CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.properties
 ```
 
 For Windows:
@@ -88,5 +88,25 @@ docker run -p 8080:8080 contentgroup/cqf-ruler
 ```
 
 This should pull the latest version of the container - contentgroup/cqf-ruler - and start the instance with the CQF Ruler being exposed on port 8080. 
+
+The docker container runs two instances of the cqf-ruler side-by-side, one for DSTU3 and one for R4, exposing them at `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4`. For ease of configuration, the docker container exposes two environment variables for configuring the server address:
+
+* SERVER_ADDRESS_DSTU3="http://localhost:8080/cqf-ruler-dstu3/fhir"
+* SERVER_ADDRESS_R4="http://localhost:8080/cqf-ruler-r4/fhir"
+
+If you set either of those properties the docker container will generate the appropriate hapi.properties file and configure the cqf-ruler to use it on startup. For example, if you need to use a different port:
+
+```bash
+docker run -p 8081:8080 -e SERVER_ADDRESS_DSTU3="http://localhost:8081/cqf-ruler-dstu3/fhir" \ 
+-e SERVER_ADDRESS_R4="http://localhost:8081/cqf-ruler-r4/fhir" contentgroup/cqf-ruler
+```
+
+Additionally, if you need more advanced configuration, you can create a custom hapi.properties file, mount it into the container, and configure the JAVA_OPTIONS variable. The same rules of precedence for selecting version specific hapi.properties files apply.
+
+```bash
+docker run -p 8080:8080 -e JAVA_OPTIONS=-Dhapi.properties=/var/lib/jetty/webapps/hapi.properties -v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/hapi.properties contentgroup/cqf-ruler
+```
+
+_**NOTE:**_ The path in the JAVA_OPTIONS refers to the path of the hapi.properties inside of the container, not the path on the local machine. The -v flag takes the form of '-v /path/on/host:/path/in/container'
 
 _*If these deployment options are not satisfactory for your system, please raise an issue in this repository and we  will make every effort to come up with a solution. Additionally, contributions are always welcomed and encouraged._
