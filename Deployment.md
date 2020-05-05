@@ -1,7 +1,7 @@
 ## General Configuration
 The cqf-ruler generally reuses the hapi.properties file from the HAPI FHIR server for application configuration. There's some documentation of that file available in the README of [HAPI FHIR JPA Server Starter Project](https://github.com/hapifhir/hapi-fhir-jpaserver-starter).
 
-Each distribution of the cqf-ruler includes an embedded default hapi.properties that configure the application's url to `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4` depending on whether you are using the DSTU3 or R4 version of the cqf-ruler.
+Each distribution of the cqf-ruler includes a default embedded hapi.properties that configures the application's url to `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4` depending on whether you are using the DSTU3 or R4 version of the cqf-ruler.
 
 If you need to change the properties of the server, such as changing the base url, create a custom hapi.properties file with the appropriate configuration. Then edit your JAVA_OPTIONS to include:
 
