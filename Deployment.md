@@ -45,6 +45,10 @@ It is possible to customize the endpoint using the `protocolAndHost` maven prope
 
 `mvn -DprotocolAndHost=http://measure.eval.kanvix.com jetty:run -am --projects cqf-ruler-r4` 
 
+Or to run with custom hapi.properties:
+
+`mvn -Dhapi.properties=/some/custom/directory/hapi.properties jetty:run -am --projects cqf-ruler-r4'
+
 ## Tomcat
 Build the CQF Ruler:
 
