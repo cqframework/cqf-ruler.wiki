@@ -107,6 +107,6 @@ Additionally, if you need more advanced configuration, you can create a custom h
 docker run -p 8080:8080 -e JAVA_OPTIONS=-Dhapi.properties=/var/lib/jetty/webapps/hapi.properties -v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/hapi.properties contentgroup/cqf-ruler
 ```
 
-_**NOTE:**_ The path in the JAVA_OPTIONS refers to the path of the hapi.properties inside of the container, not the path on the local machine. The -v flag takes the form of '-v /path/on/host:/path/in/container'
+_**NOTE:**_ The path in the JAVA_OPTIONS refers to the path of the hapi.properties inside of the container, not the path on the local machine. The -v flag takes the form of `-v /path/on/host:/path/in/container`
 
 _*If these deployment options are not satisfactory for your system, please raise an issue in this repository and we  will make every effort to come up with a solution. Additionally, contributions are always welcomed and encouraged._
