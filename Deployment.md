@@ -21,7 +21,9 @@ Then run the cqf-ruler with JAVA_OPTIONS=-Dhapi.properties=/path/to/custom/hapi.
 _**NOTE:**_ The hapi.properties file only configures the cqf-ruler application. Your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
 
 _**NOTE:**_ Each instance of the cqf-ruler searches for hapi.properties configuration in the following order:
-* -Dhapi.properties.FHIR_VERSION=/path/to/custom/hapi.properties (e.g. -Dhapi.properties.R4=/path/to/custom/properties, -Dhapi.properties.DSTU3=/path/to/custom/hapi.properties) **DSTU3 and R4 are CASE SENSITIVE**
+* -Dhapi.properties.FHIR_VERSION=/path/to/custom/hapi.properties
+  * e.g. -Dhapi.properties.R4=/path/to/custom/hapi.properties, -Dhapi.properties.DSTU3=/path/to/custom/hapi.properties
+  * **DSTU3 and R4 are CASE SENSITIVE**
 * Dhapi.properties=/path/to/custom/hapi.properties
 * Embedded default properties
 
@@ -47,7 +49,7 @@ It is possible to customize the endpoint using the `protocolAndHost` maven prope
 
 Or to run with custom hapi.properties:
 
-`mvn -Dhapi.properties=/some/custom/directory/hapi.properties jetty:run -am --projects cqf-ruler-r4'
+`mvn -Dhapi.properties=/some/custom/directory/hapi.properties jetty:run -am --projects cqf-ruler-r4`
 
 ## Tomcat
 Build the CQF Ruler:
