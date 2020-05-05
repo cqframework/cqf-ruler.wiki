@@ -1,7 +1,7 @@
 ## General Configuration
 The cqf-ruler generally reuses the hapi.properties file from the HAPI FHIR server for application configuration. There's some documentation of that file available in the README of [HAPI FHIR JPA Server Starter Project](https://github.com/hapifhir/hapi-fhir-jpaserver-starter).
 
-Each distribution of the cqf-ruler includes an embedded default hapi.properties that will start up the server at `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4` depending on whether you are using the DSTU3 or R4 version of the cqf-ruler.
+Each distribution of the cqf-ruler includes an embedded default hapi.properties that configure the applications url to `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4` depending on whether you are using the DSTU3 or R4 version of the cqf-ruler.
 
 If you need to change the properties of the server, such as changing the base url, create a custom hapi.properties file with the appropriate configuration. Then edit your JAVA_OPTIONS to include:
 
@@ -16,9 +16,14 @@ This will cause the cqf-ruler to use the custom properties you set. If, for exam
 server_address=http://my.example.org/cqf-ruler-dstu3/fhir/
 ```
 
-Then run the cqf-ruler with JAVA_OPTS=-Dhapi.properties=/some/custom/directory/hapi.properties
+Then run the cqf-ruler with JAVA_OPTIONS=-Dhapi.properties=/some/custom/directory/hapi.properties
 
 _**NOTE:**_ The hapi.properties file only configures the cqf-ruler application. Your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
+
+_**NOTE:**_ Each instance of the cqf-ruler searches for hapi.properties configuration in the following order:
+* -Dhapi.properties.FHIR_VERSION=/path/to/custom/properties (e.g. -Dhapi.properties.R4=/path/to/custom/properties, -Dhapi.properties.DSTU3=/path/to/custom/properties) **DSTU3 and R4 are CASE SENSITIVE**
+* Dhapi.properties=/path/to/custom/properties
+* Embedded default properties
 
 ## Jetty
 The CQF Ruler is packaged with an embedded Jetty server, which can be easily started using the [Maven Jetty plugin](https://www.eclipse.org/jetty/documentation/9.4.x/jetty-maven-plugin.html). The simplest example of spinning up the Jetty server can be done with the following command:
@@ -50,14 +55,21 @@ Following the execution of that command, a two war files (cqf-ruler-dstu3.war an
 Customizing the endpoint requires an additional configuration step to set the required system properties. The configuration step requires creating a setenv.sh (setenv.bat for Windows) file in the {TOMCAT_HOME}/bin directory with the system properties defined. The following is an example for Mac/Linux:
 
 ```
-CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Ddstu3Path=cqf-ruler-dstu3/fhir -Dr4Path=cqf-ruler-r4/fhir -Ddev=true -Dfhir.baseurl.r4=http://localhost:8080/cqf-ruler-r4/fhir -Dfhir.baseurl.dstu3=http://localhost:8080/cqf-ruler-dstu3/fhir"
+CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/propeties
 ```
 
 For Windows:
 
 ```
-JAVA_OPTS=-DprotocolAndHost=http://localhost:8080 -Ddstu3Path=cqf-ruler-dstu3/fhir -Dr4Path=cqf-ruler-r4/fhir -Ddev=true -Dfhir.baseurl.dstu3=http://localhost:8080/cqf-ruler-dstu3/fhir -Dfhir.baseurl.r4=http://localhost:8080/cqf-ruler-r4/fhir
+JAVA_OPTS=-DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/properties
 ```
+
+If you need to configure both DSTU3 and R4 simultaneously, use the version specific hapi.properties properties:
+
+```
+CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties.DSTU3=/path/to/custom/dstu3/properties -Dhapi.properties.R4=/path/to/custom/r4/properties
+```
+
 
 ## Docker
 The CQF Ruler is also available in the form of a Linux Docker container that contains an instance of the CQF Ruler running in a Jetty server. This is a publicly available container - contentgroup/cqf-ruler. 
