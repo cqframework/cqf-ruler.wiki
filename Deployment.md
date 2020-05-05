@@ -5,7 +5,7 @@ Each distribution of the cqf-ruler includes an embedded default hapi.properties 
 
 If you need to change the properties of the server, such as changing the base url, create a custom hapi.properties file with the appropriate configuration. Then edit your JAVA_OPTIONS to include:
 
-`-Dhapi.properties=/some/custom/directory/hapi.properties`
+`-Dhapi.properties=/path/to/custom/hapi.properties`
 
 This will cause the cqf-ruler to use the custom properties you set. If, for example, you are using a server to run the ruler at `http://my.example.org/cqf-ruler-dstu3/fhir`, create a hapi.properties containing the following:
 
@@ -16,13 +16,13 @@ This will cause the cqf-ruler to use the custom properties you set. If, for exam
 server_address=http://my.example.org/cqf-ruler-dstu3/fhir/
 ```
 
-Then run the cqf-ruler with JAVA_OPTIONS=-Dhapi.properties=/some/custom/directory/hapi.properties
+Then run the cqf-ruler with JAVA_OPTIONS=-Dhapi.properties=/path/to/custom/hapi.properties
 
 _**NOTE:**_ The hapi.properties file only configures the cqf-ruler application. Your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
 
 _**NOTE:**_ Each instance of the cqf-ruler searches for hapi.properties configuration in the following order:
-* -Dhapi.properties.FHIR_VERSION=/path/to/custom/properties (e.g. -Dhapi.properties.R4=/path/to/custom/properties, -Dhapi.properties.DSTU3=/path/to/custom/properties) **DSTU3 and R4 are CASE SENSITIVE**
-* Dhapi.properties=/path/to/custom/properties
+* -Dhapi.properties.FHIR_VERSION=/path/to/custom/hapi.properties (e.g. -Dhapi.properties.R4=/path/to/custom/properties, -Dhapi.properties.DSTU3=/path/to/custom/hapi.properties) **DSTU3 and R4 are CASE SENSITIVE**
+* Dhapi.properties=/path/to/custom/hapi.properties
 * Embedded default properties
 
 ## Jetty
@@ -59,19 +59,19 @@ Following the execution of that command, a two war files (cqf-ruler-dstu3.war an
 Customizing the endpoint requires an additional configuration step to set the required system properties. The configuration step requires creating a setenv.sh (setenv.bat for Windows) file in the {TOMCAT_HOME}/bin directory with the system properties defined. The following is an example for Mac/Linux:
 
 ```
-CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/propeties
+CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.propeties
 ```
 
 For Windows:
 
 ```
-JAVA_OPTS=-DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/properties
+JAVA_OPTS=-DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.properties
 ```
 
 If you need to configure both DSTU3 and R4 simultaneously, use the version specific hapi.properties properties:
 
 ```
-CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties.DSTU3=/path/to/custom/dstu3/properties -Dhapi.properties.R4=/path/to/custom/r4/properties
+CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties.DSTU3=/path/to/custom/dstu3/hapi.properties -Dhapi.properties.R4=/path/to/custom/r4/hapi.properties
 ```
 
 
