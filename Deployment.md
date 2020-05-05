@@ -19,7 +19,7 @@ Build the CQF Ruler:
 
 `mvn -DskipTests package`
 
-Following the execution of that command, a war file (cqf-ruler.war) will be available within the target directory at the project root. Drop that war file into and start your Tomcat instance. The CQF Ruler will be available at the default endpoint: `http://localhost:8080/cqf-ruler`.
+Following the execution of that command, a two war files (cqf-ruler-dstu3.war and cqf-ruler-r4.war) will be available within the target directories of the cqf-ruler-dstu3 and cqf-ruler-r4 modules. Drop one (according to the FHIR version you require) or both war files into and start your Tomcat instance. The CQF Ruler will be available at the default endpoint(s): `http://localhost:8080/cqf-ruler-dstu3` and `http://localhost:8080/cqf-ruler-r4` .
 
 Customizing the endpoint requires an additional configuration step to set the required system properties. The configuration step requires creating a setenv.sh (setenv.bat for Windows) file in the {TOMCAT_HOME}/bin directory with the system properties defined. The following is an example for Mac/Linux:
 
