@@ -15,7 +15,7 @@ Quality measure processing, part of [FHIR's Quality Reporting](http://build.fhir
 The following example screening measures can be found in the [Quality Measure Implementation Guide](http://build.fhir.org/ig/HL7/cqf-measures/index.html).
 
 ### Breast Cancer Screening (EXM125)
-For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/pages/cql/EXM125_FHIR-7.2.000.cql)
+For reference: [CQL Source](https://raw.githubusercontent.com/HL7/cqf-measures/master/cql/EXM125.cql)
 
 Steps to run:
 1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/resources/library/library-exm125-FHIR.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
