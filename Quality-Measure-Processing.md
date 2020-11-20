@@ -28,7 +28,7 @@ Steps to run:
 TODO: Add link to test in the test suite repository when added
 
 ### Colorectal Cancer Screening (EXM130)
-For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/pages/cql/EXM130_FHIR-7.2.000.cql)
+For reference: [CQL Source](https://raw.githubusercontent.com/HL7/cqf-measures/master/resources/measure/measure-exm130-FHIR.json)
 
 Steps to run:
 1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/resources/library/library-exm130-FHIR.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
