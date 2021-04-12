@@ -98,12 +98,11 @@ docker run -p 8081:8080 \
 contentgroup/cqf-ruler
 ```
 
-Additionally, if you need more advanced configuration, you can create a custom hapi.properties file, mount it into the container, and configure the JAVA_OPTIONS variable. The same rules of precedence for selecting version specific hapi.properties files apply.
+Additionally, if you need more advanced configuration, you can create a custom hapi.properties file and mount it into the container. The same rules of precedence for selecting version specific hapi.properties files apply.
 
 ```bash
 docker run -p 8080:8080 \
--e JAVA_OPTIONS=-Dhapi.properties=/var/lib/jetty/webapps/hapi.properties \
--v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/hapi.properties \
+-v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/config/r4.properties \
 contentgroup/cqf-ruler
 ```
 
