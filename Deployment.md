@@ -3,11 +3,7 @@ The cqf-ruler generally reuses the hapi.properties file from the HAPI FHIR serve
 
 Each distribution of the cqf-ruler includes a default embedded hapi.properties that configures the application's url to `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4` depending on whether you are using the DSTU3 or R4 version of the cqf-ruler.
 
-If you need to change the properties of the server, such as changing the base url, create a custom hapi.properties file with the appropriate configuration. Then edit your JAVA_OPTIONS to include:
-
-`-Dhapi.properties=/path/to/custom/hapi.properties`
-
-This will cause the cqf-ruler to use the custom properties you set. If, for example, you are using a server to run the ruler at `http://my.example.org/cqf-ruler-dstu3/fhir`, create a hapi.properties containing the following:
+If you need to change the properties of the server, such as changing the base url, create a custom hapi.properties file with the appropriate configuration. Then mount the custom properties to the `config` directory as shown below. This will cause the cqf-ruler to import the custom properties you set. If, for example, you are using a server to run the ruler at `http://my.example.org/cqf-ruler-dstu3/fhir`, create a hapi.properties containing the following:
 
 ```bash
 # This is the address that the FHIR server will report as its own address.
@@ -16,15 +12,12 @@ This will cause the cqf-ruler to use the custom properties you set. If, for exam
 server_address=http://my.example.org/cqf-ruler-dstu3/fhir/
 ```
 
-Then run the cqf-ruler with JAVA_OPTIONS=-Dhapi.properties=/path/to/custom/hapi.properties
+Then run the cqf-ruler with `-v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/confg/dstu3.properties` (or r4.properties if using the r4 version of the ruler.
 
 _**NOTE:**_ The hapi.properties file only configures the cqf-ruler application. Your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
 
 _**NOTE:**_ Each instance of the cqf-ruler searches for hapi.properties configuration in the following order:
-* -Dhapi.properties.FHIR_VERSION=/path/to/custom/hapi.properties
-  * e.g. -Dhapi.properties.R4=/path/to/custom/hapi.properties, -Dhapi.properties.DSTU3=/path/to/custom/hapi.properties
-  * **DSTU3 and R4 are CASE SENSITIVE**
-* Dhapi.properties=/path/to/custom/hapi.properties
+* Custom properties as specified above
 * Embedded default properties
 
 _**NOTE:**_ When configuring the hapi.properties it's only necessary to include the specific elements you wish to override. If not specified the values will be defaulted. It's recommended that you use the defaults and not specify custom configuration except when absolutely needed.
