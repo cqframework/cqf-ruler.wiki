@@ -17,4 +17,3 @@ The CQF Ruler provides support for the following (visit pages in sidebar for mor
  - Bulk Data Import/Export
  - Resource loading (file->server and server->server)
  - CQL Execution Service
- - QDM 5.4 Implementation
