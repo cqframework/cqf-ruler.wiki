@@ -22,6 +22,14 @@ _**NOTE:**_ Each instance of the cqf-ruler searches for hapi.properties configur
 
 _**NOTE:**_ When configuring the hapi.properties it's only necessary to include the specific elements you wish to override. If not specified the values will be defaulted. It's recommended that you use the defaults and not specify custom configuration except when absolutely needed.
 
+### CQL Logging
+
+The cqf-ruler supports debug logging of the embedded CQL engine. To enable this, use the following in the hapi.properties file:
+
+```yaml
+hapi.fhir.cql_logging_enabled=true
+```
+
 ## Jetty
 The CQF Ruler is packaged with an embedded Jetty server, which can be easily started using the [Maven Jetty plugin](https://www.eclipse.org/jetty/documentation/9.4.x/jetty-maven-plugin.html). The simplest example of spinning up the Jetty server can be done with the following command:
 
