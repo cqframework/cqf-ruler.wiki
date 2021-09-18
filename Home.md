@@ -1,8 +1,10 @@
-The CQF Ruler is an implementation of FHIR's [Clinical Reasoning Module](http://hl7.org/fhir/clinicalreasoning-module.html) and serves as a knowledge artifact repository and clinical decision support service.
+The CQF Ruler is an implementation of FHIR's [Clinical Reasoning Module](http://hl7.org/fhir/clinicalreasoning-module.html), built on top of the [HAPI FHIR Server](https://hapifhir.io/docs/server_jpa.html). The CQF Ruler functions as a clinical data repository, a clinical decision support service, a knowledge artifact repository, and a cql evaluation service.
+
+More details about the CQF Ruler's internal design can be found on the architecture page.
 
 The CQF Ruler provides support for the following (visit pages in sidebar for more information):
- - Publicly available FHIR Server (using [HAPI JPA Server](https://hapifhir.io/docs/server_jpa.html))
- - Quality Measure Processing
+ - FHIR Server (using [HAPI JPA Server](https://hapifhir.io/docs/server_jpa.html))
+ - [Quality Measure Processing](https://build.fhir.org/ig/HL7/cqf-measures/)
    - Patient-level
    - Practitioner-level
    - Population-level
