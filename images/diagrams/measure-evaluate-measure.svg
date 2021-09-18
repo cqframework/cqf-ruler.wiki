@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1564px" preserveAspectRatio="none" style="width:767px;height:1564px;background:#FFFFFF;" version="1.1" viewBox="0 0 767 1564" width="767px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Source Sans Pro" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="303" x="234" y="29.7119">Measure $evaluate-measure Operation</text><rect fill="#F4F6F5" height="1508.9058" style="stroke:#090B0A;stroke-width:1.0;" width="142" x="110" y="42.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="51" x="155.5" y="54.4339">CQF Ruler</text><rect fill="#F4F6F5" height="1508.9058" style="stroke:#090B0A;stroke-width:1.0;" width="313" x="274" y="42.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="94" x="383.5" y="54.4339">Core CQL Modules</text><rect fill="#F4F6F5" height="1508.9058" style="stroke:#090B0A;stroke-width:1.0;" width="144" x="597" y="42.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="26" x="656" y="54.4339">HAPI</text><rect fill="#FFFFFF" height="353.3457" style="stroke:#000000;stroke-width:2.0;" width="312" x="449" y="420.5787"/><rect fill="#FFFFFF" height="140.5887" style="stroke:#000000;stroke-width:2.0;" width="292" x="459" y="486.831"/><rect fill="#FFFFFF" height="125.5046" style="stroke:#000000;stroke-width:2.0;" width="270" x="477" y="641.4197"/><rect fill="#FFFFFF" height="523.0185" style="stroke:#000000;stroke-width:2.0;" width="365" x="248" y="846.0926"/><rect fill="#FFFFFF" height="491.8503" style="stroke:#000000;stroke-width:2.0;" width="345" x="258" y="870.2608"/><rect fill="#FFFFFF" height="120.5046" style="stroke:#000000;stroke-width:2.0;" width="325" x="268" y="923.5131"/><rect fill="#FFFFFF" height="120.5046" style="stroke:#000000;stroke-width:2.0;" width="325" x="268" y="1058.0177"/><rect fill="#FFFFFF" height="162.5887" style="stroke:#000000;stroke-width:2.0;" width="325" x="268" y="1192.5223"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="22" x2="22" y1="122.2238" y2="1557.5316"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="181" x2="181" y1="122.2238" y2="1557.5316"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="329" x2="329" y1="122.2238" y2="1557.5316"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="541" x2="541" y1="402.2797" y2="1557.5316"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="669" x2="669" y1="122.2238" y2="1557.5316"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="28" x="5" y="118.4018">User</text><ellipse cx="22" cy="51.6259" fill="#FFFFFF" rx="8" ry="8" style="stroke:#090B0A;stroke-width:2.0;"/><path d="M22,59.6259 L22,86.6259 M9,67.6259 L35,67.6259 M22,86.6259 L9,101.6259 M22,86.6259 L35,101.6259 " fill="none" style="stroke:#090B0A;stroke-width:2.0;"/><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="134" x="114" y="89.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="120" x="121" y="110.4018">Operation Provider</text><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="102" x="278" y="89.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="88" x="285" y="110.4018">CQL Evaluator</text><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="136" x="601" y="89.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="122" x="608" y="110.4018">HAPI CQL Interfaces</text><path d="M230,137.2238 L230,177.2238 L428,177.2238 L428,147.2238 L418,137.2238 L230,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M418,137.2238 L418,147.2238 L428,147.2238 L418,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="137" x="236" y="154.0319">CQL Translator not shown</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="177" x="236" y="169.116">(translation happens on-demand)</text><path d="M579,137.2238 L579,192.2238 L759,192.2238 L759,147.2238 L749,137.2238 L579,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M749,137.2238 L749,147.2238 L759,147.2238 L749,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="117" x="585" y="154.0319">JPA and DB not shown</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="159" x="585" y="169.116">(the CQL components interact</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="128" x="585" y="184.2001">only with the interfaces)</text><polygon fill="#404F47" points="169,214.5602,179,218.5602,169,222.5602,173,218.5602" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="22" x2="175" y1="218.5602" y2="218.5602"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="135" x="34" y="213.2842">invoke $evaluate-measure</text><polygon fill="#404F47" points="317,243.6443,327,247.6443,317,251.6443,321,247.6443" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="181" x2="323" y1="247.6443" y2="247.6443"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="124" x="193" y="242.3683">invoke evaluateMeasure</text><polygon fill="#404F47" points="657,272.7284,667,276.7284,657,280.7284,661,276.7284" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="663" y1="276.7284" y2="276.7284"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="68" x="465" y="271.4524">read Measure</text><polygon fill="#404F47" points="340,301.8125,330,305.8125,340,309.8125,336,305.8125" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="334" x2="668" y1="305.8125" y2="305.8125"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="77" x="460.5" y="300.5365">return Measure</text><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="371" y1="349.9807" y2="349.9807"/><line style="stroke:#404F47;stroke-width:1.0;" x1="371" x2="371" y1="349.9807" y2="362.9807"/><line style="stroke:#404F47;stroke-width:1.0;" x1="330" x2="371" y1="362.9807" y2="362.9807"/><polygon fill="#404F47" points="340,358.9807,330,362.9807,340,366.9807,336,362.9807" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="176" x="336" y="329.6206">setup based on Measure definition</text><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="198" x="336" y="344.7047">(this can include loading new Libraries)</text><polygon fill="#404F47" points="487,388.0648,497,392.0648,487,396.0648,491,392.0648" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="493" y1="392.0648" y2="392.0648"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="31" x="398.5" y="386.7888">create</text><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="84" x="499" y="370.9807"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="70" x="506" y="391.7567">CQL Engine</text><path d="M449,420.5787 L515,420.5787 L515,427.5787 L505,437.5787 L449,437.5787 L449,420.5787 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="353.3457" style="stroke:#000000;stroke-width:2.0;" width="312" x="449" y="420.5787"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="19" x="464" y="433.3867">sub</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="120" x="530" y="434.3867">[main CQL engine loop]</text><line style="stroke:#404F47;stroke-width:1.0;" x1="541" x2="583" y1="458.831" y2="458.831"/><line style="stroke:#404F47;stroke-width:1.0;" x1="583" x2="583" y1="458.831" y2="471.831"/><line style="stroke:#404F47;stroke-width:1.0;" x1="542" x2="583" y1="471.831" y2="471.831"/><polygon fill="#404F47" points="552,467.831,542,471.831,552,475.831,548,471.831" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="67" x="548" y="453.5549">evaluate CQL</text><path d="M459,486.831 L518,486.831 L518,493.831 L508,503.831 L459,503.831 L459,486.831 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="140.5887" style="stroke:#000000;stroke-width:2.0;" width="292" x="459" y="486.831"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="474" y="499.6391">alt</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="80" x="533" y="500.6391">[data required]</text><polygon fill="#404F47" points="657,521.0833,667,525.0833,657,529.0833,661,525.0833" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="541" x2="663" y1="525.0833" y2="525.0833"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="64" x="573" y="519.8073">retrieve data</text><path d="M469,538.0833 L469,593.0833 L741,593.0833 L741,548.0833 L731,538.0833 L469,538.0833 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M731,538.0833 L731,548.0833 L741,548.0833 L731,538.0833 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="170" x="475" y="554.8914">data filtering supported natively</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="171" x="477" y="569.9755">is offloaded to HAPI, specifically:</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="251" x="475" y="585.0596">date ranges, terminology, context relationships</text><polygon fill="#404F47" points="552,615.4197,542,619.4197,552,623.4197,548,619.4197" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="546" x2="668" y1="619.4197" y2="619.4197"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="57" x="576.5" y="614.1437">return data</text><path d="M477,641.4197 L536,641.4197 L536,648.4197 L526,658.4197 L477,658.4197 L477,641.4197 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="125.5046" style="stroke:#000000;stroke-width:2.0;" width="270" x="477" y="641.4197"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="492" y="654.2278">alt</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="121" x="551" y="655.2278">[terminology required]</text><polygon fill="#404F47" points="657,675.672,667,679.672,657,683.672,661,679.672" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="541" x2="663" y1="679.672" y2="679.672"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="104" x="553" y="674.396">retrieve terminology</text><path d="M487,692.672 L487,732.672 L722,732.672 L722,702.672 L712,692.672 L487,692.672 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M712,692.672 L712,702.672 L722,702.672 L712,692.672 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="194" x="493" y="709.4801">as with data, terminology operations</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="214" x="493" y="724.5642">supported natively are offloaded to HAPI</text><polygon fill="#404F47" points="552,754.9243,542,758.9243,552,762.9243,548,758.9243" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="546" x2="668" y1="758.9243" y2="758.9243"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="97" x="556.5" y="753.6483">return terminology</text><polygon fill="#404F47" points="657,798.0084,667,802.0084,657,806.0084,661,802.0084" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="663" y1="802.0084" y2="802.0084"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="76" x="461" y="796.7324">read Subject(s)</text><polygon fill="#404F47" points="340,827.0926,330,831.0926,340,835.0926,336,831.0926" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="334" x2="668" y1="831.0926" y2="831.0926"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="85" x="456.5" y="825.8165">return Subject(s)</text><path d="M248,846.0926 L317,846.0926 L317,853.0926 L307,863.0926 L248,863.0926 L248,846.0926 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="523.0185" style="stroke:#000000;stroke-width:2.0;" width="365" x="248" y="846.0926"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="24" x="263" y="858.9006">loop</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="69" x="332" y="859.9006">[each Group]</text><path d="M258,870.2608 L327,870.2608 L327,877.2608 L317,887.2608 L258,887.2608 L258,870.2608 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="491.8503" style="stroke:#000000;stroke-width:2.0;" width="345" x="258" y="870.2608"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="24" x="273" y="883.0688">loop</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="76" x="342" y="884.0688">[each Subject]</text><polygon fill="#404F47" points="529,904.5131,539,908.5131,529,912.5131,533,908.5131" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="535" y1="908.5131" y2="908.5131"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="134" x="368" y="903.2371">set current Subject context</text><path d="M268,923.5131 L337,923.5131 L337,930.5131 L327,940.5131 L268,940.5131 L268,923.5131 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="120.5046" style="stroke:#000000;stroke-width:2.0;" width="325" x="268" y="923.5131"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="24" x="283" y="936.3212">loop</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="57" x="352" y="937.3212">[each SDE]</text><polygon fill="#404F47" points="529,957.7654,539,961.7654,529,965.7654,533,961.7654" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="535" y1="961.7654" y2="961.7654"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="102" x="384" y="956.4894">evaluate SDE criteria</text><rect fill="#FFFFFF" height="40.1682" style="stroke:#090B0A;stroke-width:2.0;" width="128" x="496" y="969.7654"/><polygon fill="#3064BF" points="496,969.7654,556,969.7654,556,976.7654,546,986.7654,496,986.7654,496,969.7654" style="stroke:#090B0A;stroke-width:2.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="15" x="509" y="983.5735">ref</text><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="120" x="500" y="1002.5735">[main CQL engine loop]</text><polygon fill="#404F47" points="340,1032.0177,330,1036.0177,340,1040.0177,336,1036.0177" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="334" x2="540" y1="1036.0177" y2="1036.0177"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="121" x="374.5" y="1030.7417">return SDE criteria result</text><path d="M268,1058.0177 L337,1058.0177 L337,1065.0177 L327,1075.0177 L268,1075.0177 L268,1058.0177 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="120.5046" style="stroke:#000000;stroke-width:2.0;" width="325" x="268" y="1058.0177"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="24" x="283" y="1070.8258">loop</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="84" x="352" y="1071.8258">[each Stratifier]</text><polygon fill="#404F47" points="529,1092.27,539,1096.27,529,1100.27,533,1096.27" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="535" y1="1096.27" y2="1096.27"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="127" x="371.5" y="1090.994">evaluate Stratifier criteria</text><rect fill="#FFFFFF" height="40.1682" style="stroke:#090B0A;stroke-width:2.0;" width="128" x="496" y="1104.27"/><polygon fill="#3064BF" points="496,1104.27,556,1104.27,556,1111.27,546,1121.27,496,1121.27,496,1104.27" style="stroke:#090B0A;stroke-width:2.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="15" x="509" y="1118.0781">ref</text><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="120" x="500" y="1137.0781">[main CQL engine loop]</text><polygon fill="#404F47" points="340,1166.5223,330,1170.5223,340,1174.5223,336,1170.5223" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="334" x2="540" y1="1170.5223" y2="1170.5223"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="146" x="362" y="1165.2463">return Stratifier criteria result</text><path d="M268,1192.5223 L337,1192.5223 L337,1199.5223 L327,1209.5223 L268,1209.5223 L268,1192.5223 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="162.5887" style="stroke:#000000;stroke-width:2.0;" width="325" x="268" y="1192.5223"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="24" x="283" y="1205.3304">loop</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="94" x="352" y="1206.3304">[each Population]</text><polygon fill="#404F47" points="529,1226.7747,539,1230.7747,529,1234.7747,533,1230.7747" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="535" y1="1230.7747" y2="1230.7747"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="141" x="364.5" y="1225.4986">evaluate Population criteria</text><rect fill="#FFFFFF" height="40.1682" style="stroke:#090B0A;stroke-width:2.0;" width="128" x="496" y="1238.7747"/><polygon fill="#3064BF" points="496,1238.7747,556,1238.7747,556,1245.7747,546,1255.7747,496,1255.7747,496,1238.7747" style="stroke:#090B0A;stroke-width:2.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="15" x="509" y="1252.5827">ref</text><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="120" x="500" y="1271.5827">[main CQL engine loop]</text><polygon fill="#404F47" points="340,1301.027,330,1305.027,340,1309.027,336,1305.027" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="334" x2="540" y1="1305.027" y2="1305.027"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="160" x="355" y="1299.751">return Population criteria result</text><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="371" y1="1334.1111" y2="1334.1111"/><line style="stroke:#404F47;stroke-width:1.0;" x1="371" x2="371" y1="1334.1111" y2="1347.1111"/><line style="stroke:#404F47;stroke-width:1.0;" x1="330" x2="371" y1="1347.1111" y2="1347.1111"/><polygon fill="#404F47" points="340,1343.1111,330,1347.1111,340,1351.1111,336,1347.1111" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="172" x="336" y="1328.8351">calculate Population membership</text><polygon fill="#404F47" points="529,1393.1952,539,1397.1952,529,1401.1952,533,1397.1952" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="535" y1="1397.1952" y2="1397.1952"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="39" x="415.5" y="1391.9192">destroy</text><line style="stroke:#090B0A;stroke-width:2.0;" x1="532" x2="550" y1="1388.1952" y2="1406.1952"/><line style="stroke:#090B0A;stroke-width:2.0;" x1="532" x2="550" y1="1406.1952" y2="1388.1952"/><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="371" y1="1426.2793" y2="1426.2793"/><line style="stroke:#404F47;stroke-width:1.0;" x1="371" x2="371" y1="1426.2793" y2="1439.2793"/><line style="stroke:#404F47;stroke-width:1.0;" x1="330" x2="371" y1="1439.2793" y2="1439.2793"/><polygon fill="#404F47" points="340,1435.2793,330,1439.2793,340,1443.2793,336,1439.2793" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="107" x="336" y="1421.0033">build MeasureReport</text><line style="stroke:#404F47;stroke-width:1.0;" x1="329" x2="371" y1="1468.3634" y2="1468.3634"/><line style="stroke:#404F47;stroke-width:1.0;" x1="371" x2="371" y1="1468.3634" y2="1481.3634"/><line style="stroke:#404F47;stroke-width:1.0;" x1="330" x2="371" y1="1481.3634" y2="1481.3634"/><polygon fill="#404F47" points="340,1477.3634,330,1481.3634,340,1485.3634,336,1481.3634" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="107" x="336" y="1463.0874">score MeasureReport</text><polygon fill="#404F47" points="192,1506.4475,182,1510.4475,192,1514.4475,188,1510.4475" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="186" x2="328" y1="1510.4475" y2="1510.4475"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="112" x="199" y="1505.1715">return MeasureReport</text><polygon fill="#404F47" points="33,1535.5316,23,1539.5316,33,1543.5316,29,1539.5316" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="27" x2="180" y1="1539.5316" y2="1539.5316"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="112" x="45.5" y="1534.2556">return MeasureReport</text><!--MD5=[654d5485af5baa054ab0c6d52fbe1f5a]
+@startuml
+!include assets/diagrams/styling.puml
+title Measure $evaluate-measure Operation
+
+actor User as User
+box CQF Ruler
+participant OperationProvider as "Operation Provider"
+end box
+
+box Core CQL Modules
+participant CQLEvaluator as "CQL Evaluator"
+participant CQLEngine as "CQL Engine"
+note over CQLEvaluator: CQL Translator not shown\n(translation happens on-demand)
+endbox
+
+box HAPI
+participant HAPI as "HAPI CQL Interfaces"
+/ note over HAPI: JPA and DB not shown\n(the CQL components interact\nonly with the interfaces)
+endbox
+
+User -> OperationProvider: invoke $evaluate-measure
+OperationProvider -> CQLEvaluator: invoke evaluateMeasure
+CQLEvaluator -> HAPI: read Measure
+HAPI - -> CQLEvaluator: return Measure
+CQLEvaluator -> CQLEvaluator: setup based on Measure definition\n(this can include loading new Libraries)
+CQLEvaluator -> CQLEngine **: create
+group sub [main CQL engine loop]
+CQLEngine -> CQLEngine: evaluate CQL
+' activate CQLEngine
+alt data required
+CQLEngine -> HAPI: retrieve data
+note over CQLEngine, HAPI: data filtering supported natively\n is offloaded to HAPI, specifically:\ndate ranges, terminology, context relationships
+HAPI - -> CQLEngine: return data
+end
+alt terminology required
+CQLEngine -> HAPI: retrieve terminology
+note over CQLEngine, HAPI: as with data, terminology operations\nsupported natively are offloaded to HAPI
+HAPI - -> CQLEngine: return terminology
+end 
+' deactivate CQLEngine
+end
+CQLEvaluator -> HAPI:read Subject(s)
+HAPI - -> CQLEvaluator: return Subject(s)
+loop each Group
+loop each Subject
+CQLEvaluator -> CQLEngine: set current Subject context
+loop each SDE
+CQLEvaluator -> CQLEngine: evaluate SDE criteria
+ref over CQLEngine: [main CQL engine loop]
+CQLEngine - -> CQLEvaluator: return SDE criteria result
+end
+
+loop each Stratifier
+CQLEvaluator -> CQLEngine: evaluate Stratifier criteria
+ref over CQLEngine: [main CQL engine loop]
+CQLEngine - -> CQLEvaluator: return Stratifier criteria result
+end
+
+loop each Population
+CQLEvaluator -> CQLEngine: evaluate Population criteria
+ref over CQLEngine: [main CQL engine loop]
+CQLEngine - -> CQLEvaluator: return Population criteria result
+CQLEvaluator -> CQLEvaluator: calculate Population membership
+end
+end
+end
+
+CQLEvaluator -> CQLEngine !!: destroy
+
+CQLEvaluator -> CQLEvaluator: build MeasureReport
+CQLEvaluator -> CQLEvaluator: score MeasureReport
+
+CQLEvaluator -> OperationProvider: return MeasureReport
+OperationProvider -> User: return MeasureReport
+@enduml
+
+@startuml
+
+
+
+
+
+
+
+
+
+skinparam {
+  defaultFontName Source Sans Pro
+
+  TitleFontStyle bold
+
+  BackgroundColor #fff
+  Shadowing false
+
+	ArrowColor #404F47
+  ArrowFontColor #090B0A
+  ArrowFontSize 12
+  ArrowFont Open Sans
+
+  DelayFontColor #090B0A
+  DelayFontSize 12
+
+  ActorBorderColor #090B0A
+  ActorBackgroundColor #fff
+  ActorFontColor #090B0A
+  ActorFontSize 14
+  ActorFontStyle bold
+
+	ParticipantBorderColor #090B0A
+  ParticipantBackgroundColor #FAA40F
+  ParticipantFontColor #090B0A
+  ParticipantFontSize 14
+  ParticipantFontStyle bold
+
+  DatabaseBorderColor #090B0A
+  DatabaseBackgroundColor #FAA40F
+  DatabaseFontColor #090B0A
+  DatabaseFontSize 14
+  DatabaseFontStyle bold
+
+}
+
+
+skinparam Sequence {
+  MessageAlign center
+
+  LifeLineBorderColor #090B0A
+  GroupBodyBackgroundColor #fff
+  GroupBackgroundColor #3064BF
+  GroupHeaderFontColor #fff
+  GroupHeaderFontSize 12
+  GroupFontSize 12
+
+  BoxBackgroundColor #F4F6F5
+  BoxBorderColor #090B0A
+  BoxFontColor #090B0A
+  BoxFontSize 12
+
+
+  ReferenceBorderColor #090B0A
+  ReferenceFontColor #090B0A
+  ReferenceFontSize 12
+  ReferenceHeaderBackgroundColor #3064BF
+
+  DividerBackgroundColor #3064BF
+  DividerBorderColor #090B0A
+  DividerFontColor #fff
+  DividerFontSize 12
+}
+
+skinparam Note {
+  BackgroundColor #477154
+  BorderColor #090B0A
+  FontColor #fff
+  FontStyle bold
+  FontSize 12
+  Font Open Sans
+}
+
+hide footbox
+
+title Measure $evaluate-measure Operation
+
+actor User as User
+box CQF Ruler
+participant OperationProvider as "Operation Provider"
+end box
+
+box Core CQL Modules
+participant CQLEvaluator as "CQL Evaluator"
+participant CQLEngine as "CQL Engine"
+note over CQLEvaluator: CQL Translator not shown\n(translation happens on-demand)
+endbox
+
+box HAPI
+participant HAPI as "HAPI CQL Interfaces"
+/ note over HAPI: JPA and DB not shown\n(the CQL components interact\nonly with the interfaces)
+endbox
+
+User -> OperationProvider: invoke $evaluate-measure
+OperationProvider -> CQLEvaluator: invoke evaluateMeasure
+CQLEvaluator -> HAPI: read Measure
+HAPI - -> CQLEvaluator: return Measure
+CQLEvaluator -> CQLEvaluator: setup based on Measure definition\n(this can include loading new Libraries)
+CQLEvaluator -> CQLEngine **: create
+group sub [main CQL engine loop]
+CQLEngine -> CQLEngine: evaluate CQL
+alt data required
+CQLEngine -> HAPI: retrieve data
+note over CQLEngine, HAPI: data filtering supported natively\n is offloaded to HAPI, specifically:\ndate ranges, terminology, context relationships
+HAPI - -> CQLEngine: return data
+end
+alt terminology required
+CQLEngine -> HAPI: retrieve terminology
+note over CQLEngine, HAPI: as with data, terminology operations\nsupported natively are offloaded to HAPI
+HAPI - -> CQLEngine: return terminology
+end 
+end
+CQLEvaluator -> HAPI:read Subject(s)
+HAPI - -> CQLEvaluator: return Subject(s)
+loop each Group
+loop each Subject
+CQLEvaluator -> CQLEngine: set current Subject context
+loop each SDE
+CQLEvaluator -> CQLEngine: evaluate SDE criteria
+ref over CQLEngine: [main CQL engine loop]
+CQLEngine - -> CQLEvaluator: return SDE criteria result
+end
+
+loop each Stratifier
+CQLEvaluator -> CQLEngine: evaluate Stratifier criteria
+ref over CQLEngine: [main CQL engine loop]
+CQLEngine - -> CQLEvaluator: return Stratifier criteria result
+end
+
+loop each Population
+CQLEvaluator -> CQLEngine: evaluate Population criteria
+ref over CQLEngine: [main CQL engine loop]
+CQLEngine - -> CQLEvaluator: return Population criteria result
+CQLEvaluator -> CQLEvaluator: calculate Population membership
+end
+end
+end
+
+CQLEvaluator -> CQLEngine !!: destroy
+
+CQLEvaluator -> CQLEvaluator: build MeasureReport
+CQLEvaluator -> CQLEvaluator: score MeasureReport
+
+CQLEvaluator -> OperationProvider: return MeasureReport
+OperationProvider -> User: return MeasureReport
+@enduml
+
+PlantUML version 1.2021.7(Sun May 23 06:40:07 MDT 2021)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

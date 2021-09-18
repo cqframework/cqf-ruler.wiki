@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="867px" preserveAspectRatio="none" style="width:747px;height:867px;background:#FFFFFF;" version="1.1" viewBox="0 0 747 867" width="747px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Source Sans Pro" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="114" x="315.5" y="29.7119">$cql operation</text><rect fill="#F4F6F5" height="811.3826" style="stroke:#090B0A;stroke-width:1.0;" width="142" x="95" y="42.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="51" x="140.5" y="54.4339">CQF Ruler</text><rect fill="#F4F6F5" height="811.3826" style="stroke:#090B0A;stroke-width:1.0;" width="313" x="255" y="42.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="94" x="364.5" y="54.4339">Core CQL Modules</text><rect fill="#F4F6F5" height="811.3826" style="stroke:#090B0A;stroke-width:1.0;" width="144" x="578" y="42.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="26" x="637" y="54.4339">HAPI</text><rect fill="#FFFFFF" height="140.5887" style="stroke:#000000;stroke-width:2.0;" width="292" x="440" y="433.5787"/><rect fill="#FFFFFF" height="125.5046" style="stroke:#000000;stroke-width:2.0;" width="270" x="458" y="588.1674"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="22" x2="22" y1="122.2238" y2="860.0084"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="166" x2="166" y1="122.2238" y2="860.0084"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="310" x2="310" y1="122.2238" y2="860.0084"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="522" x2="522" y1="344.1115" y2="860.0084"/><line style="stroke:#090B0A;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="650" x2="650" y1="122.2238" y2="860.0084"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="28" x="5" y="118.4018">User</text><ellipse cx="22" cy="51.6259" fill="#FFFFFF" rx="8" ry="8" style="stroke:#090B0A;stroke-width:2.0;"/><path d="M22,59.6259 L22,86.6259 M9,67.6259 L35,67.6259 M22,86.6259 L9,101.6259 M22,86.6259 L35,101.6259 " fill="none" style="stroke:#090B0A;stroke-width:2.0;"/><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="134" x="99" y="89.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="120" x="106" y="110.4018">Operation Provider</text><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="102" x="259" y="89.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="88" x="266" y="110.4018">CQL Evaluator</text><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="136" x="582" y="89.6259"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="122" x="589" y="110.4018">HAPI CQL Interfaces</text><path d="M211,137.2238 L211,177.2238 L409,177.2238 L409,147.2238 L399,137.2238 L211,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M399,137.2238 L399,147.2238 L409,147.2238 L399,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="137" x="217" y="154.0319">CQL Translator not shown</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="177" x="217" y="169.116">(translation happens on-demand)</text><path d="M560,137.2238 L560,192.2238 L740,192.2238 L740,147.2238 L730,137.2238 L560,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M730,137.2238 L730,147.2238 L740,147.2238 L730,137.2238 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="117" x="566" y="154.0319">JPA and DB not shown</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="159" x="566" y="169.116">(the CQL components interact</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="128" x="566" y="184.2001">only with the interfaces)</text><polygon fill="#404F47" points="154,214.5602,164,218.5602,154,222.5602,158,218.5602" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="22" x2="160" y1="218.5602" y2="218.5602"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="58" x="65" y="213.2842">invoke $cql</text><polygon fill="#404F47" points="298,243.6443,308,247.6443,298,251.6443,302,247.6443" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="166" x2="304" y1="247.6443" y2="247.6443"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="81" x="197.5" y="242.3683">invoke evaluate</text><line style="stroke:#404F47;stroke-width:1.0;" x1="310" x2="352" y1="291.8125" y2="291.8125"/><line style="stroke:#404F47;stroke-width:1.0;" x1="352" x2="352" y1="291.8125" y2="304.8125"/><line style="stroke:#404F47;stroke-width:1.0;" x1="311" x2="352" y1="304.8125" y2="304.8125"/><polygon fill="#404F47" points="321,300.8125,311,304.8125,321,308.8125,317,304.8125" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="138" x="317" y="271.4524">setup based on Parameters</text><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="198" x="317" y="286.5365">(this can include loading new Libraries)</text><polygon fill="#404F47" points="468,329.8966,478,333.8966,468,337.8966,472,333.8966" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="310" x2="474" y1="333.8966" y2="333.8966"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="31" x="379.5" y="328.6206">create</text><rect fill="#FAA40F" height="31.5979" style="stroke:#090B0A;stroke-width:1.5;" width="84" x="480" y="312.8125"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="70" x="487" y="333.5885">CQL Engine</text><polygon fill="#404F47" points="510,372.4945,520,376.4945,510,380.4945,514,376.4945" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="310" x2="516" y1="376.4945" y2="376.4945"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="81" x="375.5" y="371.2185">invoke evaluate</text><line style="stroke:#404F47;stroke-width:1.0;" x1="522" x2="564" y1="405.5787" y2="405.5787"/><line style="stroke:#404F47;stroke-width:1.0;" x1="564" x2="564" y1="405.5787" y2="418.5787"/><line style="stroke:#404F47;stroke-width:1.0;" x1="523" x2="564" y1="418.5787" y2="418.5787"/><polygon fill="#404F47" points="533,414.5787,523,418.5787,533,422.5787,529,418.5787" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="67" x="529" y="400.3026">evaluate CQL</text><path d="M440,433.5787 L499,433.5787 L499,440.5787 L489,450.5787 L440,450.5787 L440,433.5787 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="140.5887" style="stroke:#000000;stroke-width:2.0;" width="292" x="440" y="433.5787"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="455" y="446.3867">alt</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="80" x="514" y="447.3867">[data required]</text><polygon fill="#404F47" points="638,467.831,648,471.831,638,475.831,642,471.831" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="522" x2="644" y1="471.831" y2="471.831"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="64" x="554" y="466.5549">retrieve data</text><path d="M450,484.831 L450,539.831 L722,539.831 L722,494.831 L712,484.831 L450,484.831 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M712,484.831 L712,494.831 L722,494.831 L712,484.831 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="170" x="456" y="501.6391">data filtering supported natively</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="171" x="458" y="516.7232">is offloaded to HAPI, specifically:</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="251" x="456" y="531.8073">date ranges, terminology, context relationships</text><polygon fill="#404F47" points="533,562.1674,523,566.1674,533,570.1674,529,566.1674" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="527" x2="649" y1="566.1674" y2="566.1674"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="57" x="557.5" y="560.8914">return data</text><path d="M458,588.1674 L517,588.1674 L517,595.1674 L507,605.1674 L458,605.1674 L458,588.1674 " fill="#3064BF" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="125.5046" style="stroke:#000000;stroke-width:2.0;" width="270" x="458" y="588.1674"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="473" y="600.9755">alt</text><text fill="#000000" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="121" x="532" y="601.9755">[terminology required]</text><polygon fill="#404F47" points="638,622.4197,648,626.4197,638,630.4197,642,626.4197" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="522" x2="644" y1="626.4197" y2="626.4197"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="104" x="534" y="621.1437">retrieve terminology</text><path d="M468,639.4197 L468,679.4197 L703,679.4197 L703,649.4197 L693,639.4197 L468,639.4197 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><path d="M693,639.4197 L693,649.4197 L703,649.4197 L693,639.4197 " fill="#477154" style="stroke:#090B0A;stroke-width:1.0;"/><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="194" x="474" y="656.2278">as with data, terminology operations</text><text fill="#FFFFFF" font-family="Source Sans Pro" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="214" x="474" y="671.3119">supported natively are offloaded to HAPI</text><polygon fill="#404F47" points="533,701.672,523,705.672,533,709.672,529,705.672" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="527" x2="649" y1="705.672" y2="705.672"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="97" x="537.5" y="700.396">return terminology</text><polygon fill="#404F47" points="321,737.7561,311,741.7561,321,745.7561,317,741.7561" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="315" x2="521" y1="741.7561" y2="741.7561"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="120" x="356" y="736.4801">return evaluation result</text><line style="stroke:#404F47;stroke-width:1.0;" x1="310" x2="352" y1="770.8402" y2="770.8402"/><line style="stroke:#404F47;stroke-width:1.0;" x1="352" x2="352" y1="770.8402" y2="783.8402"/><line style="stroke:#404F47;stroke-width:1.0;" x1="311" x2="352" y1="783.8402" y2="783.8402"/><polygon fill="#404F47" points="321,779.8402,311,783.8402,321,787.8402,317,783.8402" style="stroke:#404F47;stroke-width:1.0;"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="161" x="317" y="765.5642">convert CQL types to FHIR types</text><polygon fill="#404F47" points="177,808.9243,167,812.9243,177,816.9243,173,812.9243" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="171" x2="309" y1="812.9243" y2="812.9243"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="120" x="178" y="807.6483">return FHIR Resource(s)</text><polygon fill="#404F47" points="33,838.0084,23,842.0084,33,846.0084,29,842.0084" style="stroke:#404F47;stroke-width:1.0;"/><line style="stroke:#404F47;stroke-width:1.0;" x1="27" x2="165" y1="842.0084" y2="842.0084"/><text fill="#090B0A" font-family="Source Sans Pro" font-size="12" lengthAdjust="spacing" textLength="120" x="34" y="836.7324">return FHIR Resource(s)</text><!--MD5=[ea13fcb9a4bf29d2c4aa4efb8d38ba3e]
+@startuml
+!include assets/diagrams/styling.puml
+title $cql operation
+
+actor User as User
+box CQF Ruler
+participant OperationProvider as "Operation Provider"
+end box
+
+box Core CQL Modules
+participant CQLEvaluator as "CQL Evaluator"
+participant CQLEngine as "CQL Engine"
+note over CQLEvaluator: CQL Translator not shown\n(translation happens on-demand)
+endbox
+
+box HAPI
+participant HAPI as "HAPI CQL Interfaces"
+/ note over HAPI: JPA and DB not shown\n(the CQL components interact\nonly with the interfaces)
+endbox
+
+User -> OperationProvider: invoke $cql
+OperationProvider -> CQLEvaluator: invoke evaluate
+CQLEvaluator -> CQLEvaluator: setup based on Parameters\n(this can include loading new Libraries)
+CQLEvaluator -> CQLEngine **: create
+CQLEvaluator -> CQLEngine: invoke evaluate
+CQLEngine -> CQLEngine: evaluate CQL
+' activate CQLEngine
+alt data required
+CQLEngine -> HAPI: retrieve data
+note over CQLEngine, HAPI: data filtering supported natively\n is offloaded to HAPI, specifically:\ndate ranges, terminology, context relationships
+HAPI - -> CQLEngine: return data
+end
+alt terminology required
+CQLEngine -> HAPI: retrieve terminology
+note over CQLEngine, HAPI: as with data, terminology operations\nsupported natively are offloaded to HAPI
+HAPI - -> CQLEngine: return terminology
+end 
+
+CQLEngine - -> CQLEvaluator: return evaluation result
+CQLEvaluator -> CQLEvaluator: convert CQL types to FHIR types
+
+CQLEvaluator -> OperationProvider: return FHIR Resource(s)
+OperationProvider -> User: return FHIR Resource(s)
+@enduml
+
+@startuml
+
+
+
+
+
+
+
+
+
+skinparam {
+  defaultFontName Source Sans Pro
+
+  TitleFontStyle bold
+
+  BackgroundColor #fff
+  Shadowing false
+
+	ArrowColor #404F47
+  ArrowFontColor #090B0A
+  ArrowFontSize 12
+  ArrowFont Open Sans
+
+  DelayFontColor #090B0A
+  DelayFontSize 12
+
+  ActorBorderColor #090B0A
+  ActorBackgroundColor #fff
+  ActorFontColor #090B0A
+  ActorFontSize 14
+  ActorFontStyle bold
+
+	ParticipantBorderColor #090B0A
+  ParticipantBackgroundColor #FAA40F
+  ParticipantFontColor #090B0A
+  ParticipantFontSize 14
+  ParticipantFontStyle bold
+
+  DatabaseBorderColor #090B0A
+  DatabaseBackgroundColor #FAA40F
+  DatabaseFontColor #090B0A
+  DatabaseFontSize 14
+  DatabaseFontStyle bold
+
+}
+
+
+skinparam Sequence {
+  MessageAlign center
+
+  LifeLineBorderColor #090B0A
+  GroupBodyBackgroundColor #fff
+  GroupBackgroundColor #3064BF
+  GroupHeaderFontColor #fff
+  GroupHeaderFontSize 12
+  GroupFontSize 12
+
+  BoxBackgroundColor #F4F6F5
+  BoxBorderColor #090B0A
+  BoxFontColor #090B0A
+  BoxFontSize 12
+
+
+  ReferenceBorderColor #090B0A
+  ReferenceFontColor #090B0A
+  ReferenceFontSize 12
+  ReferenceHeaderBackgroundColor #3064BF
+
+  DividerBackgroundColor #3064BF
+  DividerBorderColor #090B0A
+  DividerFontColor #fff
+  DividerFontSize 12
+}
+
+skinparam Note {
+  BackgroundColor #477154
+  BorderColor #090B0A
+  FontColor #fff
+  FontStyle bold
+  FontSize 12
+  Font Open Sans
+}
+
+hide footbox
+
+title $cql operation
+
+actor User as User
+box CQF Ruler
+participant OperationProvider as "Operation Provider"
+end box
+
+box Core CQL Modules
+participant CQLEvaluator as "CQL Evaluator"
+participant CQLEngine as "CQL Engine"
+note over CQLEvaluator: CQL Translator not shown\n(translation happens on-demand)
+endbox
+
+box HAPI
+participant HAPI as "HAPI CQL Interfaces"
+/ note over HAPI: JPA and DB not shown\n(the CQL components interact\nonly with the interfaces)
+endbox
+
+User -> OperationProvider: invoke $cql
+OperationProvider -> CQLEvaluator: invoke evaluate
+CQLEvaluator -> CQLEvaluator: setup based on Parameters\n(this can include loading new Libraries)
+CQLEvaluator -> CQLEngine **: create
+CQLEvaluator -> CQLEngine: invoke evaluate
+CQLEngine -> CQLEngine: evaluate CQL
+alt data required
+CQLEngine -> HAPI: retrieve data
+note over CQLEngine, HAPI: data filtering supported natively\n is offloaded to HAPI, specifically:\ndate ranges, terminology, context relationships
+HAPI - -> CQLEngine: return data
+end
+alt terminology required
+CQLEngine -> HAPI: retrieve terminology
+note over CQLEngine, HAPI: as with data, terminology operations\nsupported natively are offloaded to HAPI
+HAPI - -> CQLEngine: return terminology
+end 
+
+CQLEngine - -> CQLEvaluator: return evaluation result
+CQLEvaluator -> CQLEvaluator: convert CQL types to FHIR types
+
+CQLEvaluator -> OperationProvider: return FHIR Resource(s)
+OperationProvider -> User: return FHIR Resource(s)
+@enduml
+
+PlantUML version 1.2021.7(Sun May 23 06:40:07 MDT 2021)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

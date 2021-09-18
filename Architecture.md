@@ -10,7 +10,7 @@ The CQF Ruler project is a set of modules for the HAPI FHIR Server that implemen
 
 ## CQF Ruler Architecture
 
-TODO: Image here
+![CQF Ruler](images/diagrams/ref.cqf-ruler.architecture.drawio.svg)
 
 ### Jetty
 
@@ -128,7 +128,7 @@ The $cql is defined in the [CPG IG](http://build.fhir.org/ig/HL7/cqf-recommendat
 
 #### Sequence Diagram
 
-TODO Image here
+![$cql](images/diagrams/cql-operation.svg)
 
 #### Notes
 
@@ -140,7 +140,7 @@ The Library $evaluate operation is also defined in the [CPG IG](http://build.fhi
 
 #### Sequence Diagram
 
-TODO image here
+![Library $evaluate](images/diagrams/library-evaluate.svg)
 
 #### Notes
 
@@ -157,7 +157,7 @@ The Measure $evaluate-measure operations is defined in the [FHIR Clinical Reason
 
 #### Sequence Diagram
 
-TODO image here
+![Measure $evaluate-measure](images/diagrams/measure-evaluate-measure.svg)
 
 #### Notes
 
