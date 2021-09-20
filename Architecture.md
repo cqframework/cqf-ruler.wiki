@@ -42,7 +42,7 @@ The HAPI Resource Providers implement the standard FHIR REST Operations, includi
 
 ### HAPI JPA, Terminology Service, Searching, Indexing
 
-The CQF Ruler does implement its own data layer. Instead, it reuses the components available in the HAPI FHIR JPA Server project. Documentation for those components is available on HAPI's site: [JPA Server Architecture](https://hapifhir.io/hapi-fhir/docs/server_jpa/architecture.html)
+The CQF Ruler does not implement its own data layer. Instead, it reuses the components available in the HAPI FHIR JPA Server project. Documentation for those components is available on HAPI's site: [JPA Server Architecture](https://hapifhir.io/hapi-fhir/docs/server_jpa/architecture.html)
 
 ### CQF Ruler Operation Providers
 
