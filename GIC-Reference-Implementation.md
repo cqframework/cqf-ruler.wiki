@@ -3,7 +3,7 @@ Care Gaps specification: http://build.fhir.org/ig/HL7/davinci-deqm/.
 * Details: http://build.fhir.org/ig/HL7/davinci-deqm/gaps-in-care-reporting.html
 * Example scenarios: http://build.fhir.org/ig/HL7/davinci-deqm/gaps-examples.html
 * $care-gaps operation: http://build.fhir.org/ig/HL7/davinci-deqm/OperationDefinition-care-gaps.html
-* Example resources: http://build.fhir.org/ig/HL7/davinci-deqm/all-examples.html (everything prefaced with "Gaps"
+* Example resources: http://build.fhir.org/ig/HL7/davinci-deqm/all-examples.html (everything prefaced with "Gaps")
 
 Reference Implementation repository: https://github.com/DBCG/cqf-ruler
 * $care-gaps STU3: https://github.com/DBCG/cqf-ruler/blob/master/dstu3/src/main/java/org/opencds/cqf/dstu3/providers/MeasureOperationsProvider.java
