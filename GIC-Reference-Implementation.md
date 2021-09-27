@@ -4,3 +4,16 @@ Care Gaps specification: http://build.fhir.org/ig/HL7/davinci-deqm/.
 * Example scenarios: http://build.fhir.org/ig/HL7/davinci-deqm/gaps-examples.html
 * $care-gaps operation: http://build.fhir.org/ig/HL7/davinci-deqm/OperationDefinition-care-gaps.html
 * Example resources: http://build.fhir.org/ig/HL7/davinci-deqm/all-examples.html (everything prefaced with "Gaps"
+
+Reference Implementation repository: https://github.com/DBCG/cqf-ruler
+* $care-gaps STU3: https://github.com/DBCG/cqf-ruler/blob/master/dstu3/src/main/java/org/opencds/cqf/dstu3/providers/MeasureOperationsProvider.java
+* $care-gaps R4: https://github.com/DBCG/cqf-ruler/blob/master/r4/src/main/java/org/opencds/cqf/r4/providers/MeasureOperationsProvider.java
+
+Reference Implementation backlog: https://github.com/DBCG/cqf-ruler/projects/1
+* CQF Ruler issues in the "Gaps in Care" project
+* "Da Vinci GIC" tag
+
+Testing: https://touchstone.aegis.net/touchstone/
+* create a user and request to join the Da Vinci Organization
+* Test Scenarios: https://touchstone.aegis.net/touchstone/testdefinitions?selectedTestGrp=/FHIRSandbox/DaVinci/FHIR4-0-1-DEQM-GIC/Care-Gaps-3-0-0/04-Parameters&activeOnly=false&contentEntry=TEST_SCRIPTS
+
