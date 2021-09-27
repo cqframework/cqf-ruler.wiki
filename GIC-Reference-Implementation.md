@@ -21,3 +21,4 @@ Testing: https://touchstone.aegis.net/touchstone/
 * Uses the Reference Implementation endpoint (above)
 
 
+Example: http://gic-sandbox.alphora.com/cqf-ruler-r4/fhir/Measure/$care-gaps?periodStart=2019-01-01&periodEnd=2019-12-31&status=open-gap&status=closed-gap&measureId=measure-EXM130-7.3.000&subject=Patient/caregaps-parameters-standard
