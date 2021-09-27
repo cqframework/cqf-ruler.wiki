@@ -22,6 +22,8 @@ Testing: https://touchstone.aegis.net/touchstone/
 * Test Scenarios: https://touchstone.aegis.net/touchstone/testdefinitions?selectedTestGrp=/FHIRSandbox/DaVinci/FHIR4-0-1-DEQM-GIC/Care-Gaps-3-0-0/04-Parameters&activeOnly=false&contentEntry=TEST_SCRIPTS
 * Uses the Reference Implementation endpoint (above)
 
+Test Plan Template: https://confluence.hl7.org/display/DVP/%24care-gaps+Test+Plan+Template
+
 Touchstone tests: 
 * https://github.com/HL7/davinci-deqm.git, branch = touchstone (temporarily)
 * Data: input\tests\Scenarios
