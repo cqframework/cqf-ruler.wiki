@@ -15,7 +15,7 @@ Unfortunately, achieving all of the above required several breaking changes. Thi
 
 Previously, new FHIR operations were added to the cqf-ruler by creating "Operation Providers" within the main codebase. While this is still possible, the cqf-ruler now groups operations into IG-specific modules that can be seen [here](https://github.com/DBCG/cqf-ruler/tree/master/plugin). Changes or additions to modules supported by the cqf-ruler should be made with the module's respective directory. New IGs are supported by adding an IG-specific module and adding the operations there.
 
-Additionally, the cqf-ruler supports picking up new modules at startup. A full example of a runtime plugin is available [here](https://github.com/DBCG/cqf-ruler/tree/master/example). Further discussion/documentation of plugins is available in the [README](https://github.com/DBCG/cqf-ruler#module-structure).
+Additionally, the cqf-ruler supports picking up new dynamically modules at startup. A full example of a runtime plugin is available [here](https://github.com/DBCG/cqf-ruler/tree/master/example). Further discussion/documentation of plugins is available in the [README](https://github.com/DBCG/cqf-ruler#module-structure).
 
 If you have a fork of the cqf-ruler to add additional FHIR operations, request/response interceptors, etc., please consider refactoring the code so that you need only maintain the operation-specific logic. This will make future updates easier to perform and allow you to contribute non-proprietary code back to the main codebase.
 
