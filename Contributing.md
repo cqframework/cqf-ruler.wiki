@@ -9,18 +9,22 @@ All new development takes place on `<feature>` branches off `master`. Once featu
 
 Changes to the `master` branch must be done through an approved PR. Delete branches after merging to keep the repository clean.
 
-See [Release Process](Release-Process.html) for related information.
+See [Release Process](/Release-Process) for related information.
 
 ## Coding Conventions
 
-If you're using VS Code, the cqf-ruler repo suggests a list of Java extensions for static and style analysis. Enabling these extensions helps detect issues with contributions prior to committing them or opening a PR.
+### Extensions
+
+If you're using VS Code, the cqf-ruler repo suggests a list of Java extensions for static and style analysis. Please enable these recommended extensions, as they help detect issues with contributions prior to committing them or opening a PR.
 
 ### Style
 
 The CQF Project has adopted an over-arching goal to contribute back to HAPI.
 To this end the CQF Ruler project has adopted the HAPI Coding Conventions: <https://github.com/hapifhir/hapi-fhir/wiki/Contributing>
 
-The CQF Ruler repository contains an `.editorconfig` file and a [Checkstyle](https://checkstyle.sourceforge.io/) Maven plugin to enforce some of these conventions.
+The CQF Ruler repository contains an `.editorconfig` file and a [Checkstyle](https://checkstyle.sourceforge.io/) Maven plugin to enforce some of these conventions. This will cause a build failure in the event of a Checkstyle error.
+
+Results of Checkstyle errors can be found in the corresponding `checkstyle-result.xml` file.
 
 ### Best Practices
 
@@ -31,6 +35,24 @@ If using VS Code, the Sonarlint plugin will be suggested to help detect issues e
 ### Testing
 
 The `cqf-ruler-test` project provides scaffolding for unit and integration tests. Contributed code should generally have good test coverage, though a formal standard has not yet been established. See the [example plugin](https://github.com/DBCG/cqf-ruler/tree/master/example/src/test/java/com/example) for a demonstration of basic integration tests.
+
+Configuration settings for integration tests should be implemented in the `properties` element of the `SpringBootTest` annotation.
+
+Example:
+
+```java
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = { HelloWorldProviderIT.class,
+  HelloWorldConfig.class }, properties = {
+    "hapi.fhir.fhir_version=r4",
+    "hello.world.message=Howdy"
+  })
+```
+
+### Javadoc
+
+The CQF Project has strict checking for Javadoc enabled.  This will cause a build failure in the event of a Javadoc warning.  Visit <https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html> for more info.
+
+Results of Javadoc can be found in the output of the build.
 
 ## Design Conventions
 

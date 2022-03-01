@@ -53,6 +53,14 @@ Currently the cqf-ruler recognizes three types of plugin contributions:
 
 The plugin system is very simple and naive. Plugins are expected to be well-behaved, and not contribute any beans that may be invalid for the current server's configuration. This includes but is not limited to, multiple versions of plugins, mismatched FHIR versions, operation overrides, etc.
 
+#### Plugins Conventions
+
+See [Plugins](/Contributing#Plugins) on the Contributing page for conventions related to plugins.
+
+#### Plugin Testing
+
+See [Testing](/Contributing#Testing) on the Contributing page for guidance on how to write tests for Plugins.
+
 ## CQF Ruler Architecture
 
 ![CQF Ruler](images/diagrams/ref.cqf-ruler.architecture.drawio.svg)
