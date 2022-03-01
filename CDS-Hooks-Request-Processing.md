@@ -1,16 +1,17 @@
-The [CDS Hooks](http://cds-hooks.org) API offers a standardized request pattern to invoke [clinical decision support](http://hl7.org/fhir/clinicalreasoning-module.html). 
+The [CDS Hooks](http://cds-hooks.org) API offers a standardized request pattern to invoke [clinical decision support](http://hl7.org/fhir/clinicalreasoning-module.html).
 
 The cqf-ruler currently supports the following hooks:
-- [medication-prescribe](http://cds-hooks.org/#medication-prescribe) 
+
+- [medication-prescribe](http://cds-hooks.org/#medication-prescribe)
 - [patient-view](http://cds-hooks.org/#patient-view)
 - [order-review](http://cds-hooks.org/#order-review)(TODO)
 
 ## Usage
-- Discovery url: `http://measure.eval.kanvix.com/cqf-ruler/cds-services`
-- CDS Request: 
-  ```
-  http://measure.eval.kanvix.com/cqf-ruler/cds-services/{user defined cds service name}
-  ```
+
+- Discovery url: `https://cqm-sandbox.alphora.com/cds-services`
+- CDS Request:
+
+  `https://cqm-sandbox.alphora.com/cds-services/{user defined cds service name}`
 
 ## PlanDefinition to CarePlan to CDS Cards
 
@@ -38,12 +39,15 @@ In previous implementations for CDS Hooks request resolution, standardized CQL e
 | relatedArtifact.extension.valueString                                 | RequestGroup.extension.valueAttachment.extension.valueString     | links.type                    | No      | N/A                   |
 
 ## Example Using the CDS Hooks Sandbox
+
 ### Run CDC Opioid Guidance from CDS Sandbox
-- Visit http://sandbox.cds-hooks.org
+
+- Visit <http://sandbox.cds-hooks.org>
 - Change Patient to Patient-12214
   - If the Patient is not present in the default FHIR Server, you'll need to load it.
   - PUT the following Patient and MedicationOrder in the default FHIR Server
-    ```
+
+    ```json
     {
         "resourceType": "Patient",
         "id": "Patient-12214",
@@ -159,7 +163,8 @@ In previous implementations for CDS Hooks request resolution, standardized CQL e
         ]
       }
     ```
-    ```
+
+    ```json
     {
       "resourceType": "MedicationOrder",
       "id": "medrx001",
@@ -208,10 +213,9 @@ In previous implementations for CDS Hooks request resolution, standardized CQL e
     ```
 
 - Click Add CDS Service from the CDS Services dropdown
-  - Use the following discovery endpoint: 
-    ```
-    http://measure.eval.kanvix.com/cqf-ruler/cds-services
-    ```
+  - Use the following discovery endpoint:
+    `https://cqm-sandbox.alphora.com/cds-services`
+
 - Click the Rx View button
 - If not already selected, click on the `cdc-opioid-guidance` service in the CDS Service Exchange view
 - Select a medication in the Rx View

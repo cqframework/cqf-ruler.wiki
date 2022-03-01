@@ -10,6 +10,7 @@ Unfortunately, achieving all of the above required several breaking changes. Thi
 * New base server URL
 * New configuration system
 * Deprecation of multi-version Docker containers
+* New Docker Registry - `alphora/cqf-ruler`
 
 ## Plugin API
 
@@ -31,10 +32,14 @@ Configuration used to be managed primarily through mounting `hapi.properties` fi
 
 As an example, to run the cqf-ruler from a docker container in dstu3 mode, use the following command:
 
-`docker run -e hapi.fhir.fhir_version=DSTU3 -p 8080:8080 contentgroup/cqf-ruler`
+`docker run -e hapi.fhir.fhir_version=DSTU3 -p 8080:8080 alphora/cqf-ruler`
 
 While it's still possible to mount a configuration file, it's generally preferable for users to check whatever configuration was needed for their specific deployment of the cqf-ruler, and convert those to the corresponding environment variables.
 
 ## Docker Container
 
 The cqf-ruler docker container no longer starts up both a dstu3 and an r4 version of the cqf-ruler. This reduces memory consumption if only one version is needed. It does mean that any deployments that were using both versions of the cqf-ruler need to deploy TWO instances, each one configured for the appropriate FHIR version. Since the base URLs are by default the same, a proxy server or some other means of disambiguation between the two instances will be needed in the deployment infrastructure.
+
+## New Docker Registry
+
+Dynamic Content Group has been migrating to new branding under the name "Alphora". The Docker registry has been changed to reflect. All references to `contentgroup/cqf-ruler` should be redirected to `alphora/cqf-ruler`.

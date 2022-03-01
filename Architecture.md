@@ -8,6 +8,51 @@ The CQF Ruler project is a set of modules for the HAPI FHIR Server that implemen
 
 <https://github.com/DBCG/cqf-ruler>
 
+### Module Structure
+
+The cqf-ruler uses the hapi-fhir-jpaserver-starter project as a base. On top of that, it adds an extensibility API and utility functions to allow creating plugins which contain functionality for a specific IG. This diagram shows how it's structured
+
+![Module Diagram](images/diagrams/modules.drawio.svg)
+
+### Plugins
+
+Plugins use Spring Boot [autoconfiguration](https://docs.spring.io/spring-boot/docs/2.0.0.M3/reference/html/boot-features-developing-auto-configuration.html) to be loaded at runtime. Spring searches for a `spring.factories` file in the meta-data of the jars on the classpath, and the `spring.factories` file points to the root Spring config for the plugin. For example, the content of the `resources/META-INF/spring.factories` file might be:
+
+```ini
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.example.ExampleConfig
+```
+
+Any Beans defined in that root plugin config that implement one the cqf-ruler plugin apis will be loaded by the cqf-ruler on startup. There's a full plugin example [here](example).
+
+Plugins should reference the `cqf-ruler-core` project using the `provided` scope. This tells Maven that the `cqf-ruler-core` classes will be available at runtime, and not to include those dependencies in the plugin jar.
+
+```xml
+<dependency>
+    <groupId>org.opencds.cqf.ruler</groupId>
+    <artifactId>cqf-ruler-core</artifactId>
+    <version>0.5.0-SNAPSHOT</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+Any other dependencies also required by the base `cqf-ruler-core` may also be listed in `provided` scope
+
+#### Plugin API
+
+Currently the cqf-ruler recognizes three types of plugin contributions:
+
+* Operation Providers
+  * Provide implementation of some FHIR operation
+* Metadata Extenders
+  * Mutates the conformance/capability statements
+* Interceptors
+  * Modify requests/responses
+
+#### Plugin Limitations
+
+The plugin system is very simple and naive. Plugins are expected to be well-behaved, and not contribute any beans that may be invalid for the current server's configuration. This includes but is not limited to, multiple versions of plugins, mismatched FHIR versions, operation overrides, etc.
+
 ## CQF Ruler Architecture
 
 ![CQF Ruler](images/diagrams/ref.cqf-ruler.architecture.drawio.svg)
@@ -36,9 +81,9 @@ BaseServlet is a subclass of the standard HAPI FHIR Servlet that instantiates th
 
 The HAPI Resource Providers implement the standard FHIR REST Operations, including resource CRUD, searching, transactions, etc.
 
-- GET /Patient/123
-- PUT /ValueSet/ABC
-- GET /Observation?subject=123
+* GET /Patient/123
+* PUT /ValueSet/ABC
+* GET /Observation?subject=123
 
 ### HAPI JPA, Terminology Service, Searching, Indexing
 
@@ -118,9 +163,9 @@ ELM Cache: [Github](https://github.com/hapifhir/hapi-fhir/blob/090a8b08216e3181e
 
 The following diagrams illustrate how the components interact for several operations. These are ordered from least to most complex:
 
-- $cql
-- Library $evaluate
-- Measure $evaluate-measure
+* $cql
+* Library $evaluate
+* Measure $evaluate-measure
 
 ### $cql Operation
 
@@ -138,16 +183,16 @@ The $cql operation is the simplest implementation of CQL evaluation in the CQF R
 
 The Library $evaluate operation is also defined in the [CPG IG](http://build.fhir.org/ig/HL7/cqf-recommendations/OperationDefinition-cpg-library-evaluate.html). It computes the set of results for the expressions defined in the CQL Library embedded within a FHIR Library, and returns the set as a FHIR Parameters Resource. It's higher-level than the cql operation in that it operates on a FHIR Library resource that has CQL content embedded, and it can returns results for a set of expressions.
 
-#### Sequence Diagram
+#### Library $evaluate Sequence Diagram
 
 ![Library $evaluate](images/diagrams/library-evaluate.svg)
 
-#### Notes
+#### Library $evaluate Notes
 
 Library $evaluate is implemented in two layers:
 
-- FHIR Library processing
-- CQL evaluation
+* FHIR Library processing
+* CQL evaluation
 
 Both layers are required to fully implement the operation as specified in the CPG IG. Libraries technically need not contain CQL, but within the context of Clinical Reasoning (e.g. cds-hooks, PlanDefinition processing, Measure evaluation, etc.) they usually do.
 
@@ -155,16 +200,16 @@ Both layers are required to fully implement the operation as specified in the CP
 
 The Measure $evaluate-measure operations is defined in the [FHIR Clinical Reasoning Module](https://www.hl7.org/fhir/operation-measure-evaluate-measure.html). It generates a MeasureReport for a specified Measure over a set of subjects given a reporting period.
 
-#### Sequence Diagram
+#### Measure $evaluate-measure Sequence Diagram
 
 ![Measure $evaluate-measure](images/diagrams/measure-evaluate-measure.svg)
 
-#### Notes
+#### Measure $evaluate-measure Notes
 
 One important aspect of Measure evaluation is that there are two layers of processing involved.
 
-- FHIR Measure processing
-- CQL evaluation
+* FHIR Measure processing
+* CQL evaluation
 
 The [Measure specification](https://www.hl7.org/fhir/measure-definitions.html#Measure.group.stratifier.criteria) allows the criteria used for each of the Population, Supplemental Data, and Stratifier elements to be expressed using [FHIRPath instead of CQL](https://www.hl7.org/fhir/metadatatypes.html#Expression). This means that technically CQL is not required for a simple Measure evaluation environment. However, specific profiles of Measure such as those defined by the [CQF Measures IG](https://build.fhir.org/ig/HL7/cqf-measures/) may require CQL. In practice, FHIR Measures are nearly always specified with CQL.
 
@@ -174,6 +219,6 @@ The desire to simplify the implementation of Measure evaluation, to support data
 
 There are a number of other CQL-related operations defined for various use cases, including:
 
-- $data-requirements
-- PlanDefinition $apply
-- Measure $care-gaps
+* $data-requirements
+* PlanDefinition $apply
+* Measure $care-gaps

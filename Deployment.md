@@ -1,4 +1,5 @@
 ## General Configuration
+
 The cqf-ruler generally reuses the hapi.properties file from the HAPI FHIR server for application configuration. There's some documentation of that file available in the README of [HAPI FHIR JPA Server Starter Project](https://github.com/hapifhir/hapi-fhir-jpaserver-starter).
 
 Each distribution of the cqf-ruler includes a default embedded hapi.properties that configures the application's url to `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4` depending on whether you are using the DSTU3 or R4 version of the cqf-ruler.
@@ -12,11 +13,12 @@ If you need to change the properties of the server, such as changing the base ur
 server_address=http://my.example.org/cqf-ruler-dstu3/fhir/
 ```
 
-Then run the cqf-ruler with `-v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/confg/dstu3.properties` (or r4.properties if using the r4 version of the ruler.
+Then run the cqf-ruler with `-v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/config/dstu3.properties` (or r4.properties if using the r4 version of the ruler.
 
 _**NOTE:**_ The hapi.properties file only configures the cqf-ruler application. Your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
 
 _**NOTE:**_ Each instance of the cqf-ruler searches for hapi.properties configuration in the following order:
+
 * Custom properties as specified above
 * Embedded default properties
 
@@ -31,6 +33,7 @@ hapi.fhir.cql_logging_enabled=true
 ```
 
 ## Jetty
+
 The CQF Ruler is packaged with an embedded Jetty server, which can be easily started using the [Maven Jetty plugin](https://www.eclipse.org/jetty/documentation/9.4.x/jetty-maven-plugin.html). The simplest example of spinning up the Jetty server can be done with the following command:
 
 DSTU3:
@@ -38,7 +41,6 @@ DSTU3:
 
 R4:
  -`mvn jetty:run -am --projects cqf-ruler-r4`
-
 
 After running that command the CQF Ruler will be available at the default endpoint: `http://localhost:8080/cqf-ruler-dstu3/fhir` or `http://locahost:8080/cqf-ruler-r4/fhir`.
 
@@ -48,13 +50,14 @@ You can change the port with the `jetty.http.port` property:
 
 It is possible to customize the endpoint using the `protocolAndHost` maven property:
 
-`mvn -DprotocolAndHost=http://measure.eval.kanvix.com jetty:run -am --projects cqf-ruler-r4` 
+`mvn -DprotocolAndHost=http://measure.eval.kanvix.com jetty:run -am --projects cqf-ruler-r4`
 
 Or to run with custom hapi.properties:
 
 `mvn -Dhapi.properties=/some/custom/directory/hapi.properties jetty:run -am --projects cqf-ruler-r4`
 
 ## Tomcat
+
 Build the CQF Ruler:
 
 `mvn -DskipTests package`
@@ -63,34 +66,28 @@ Following the execution of that command, a two war files (cqf-ruler-dstu3.war an
 
 Customizing the endpoint requires an additional configuration step to set the required system properties. The configuration step requires creating a setenv.sh (setenv.bat for Windows) file in the {TOMCAT_HOME}/bin directory with the system properties defined. The following is an example for Mac/Linux:
 
-```
-CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.properties
-```
+`CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.properties`
 
 For Windows:
 
-```
-JAVA_OPTS=-DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.properties
-```
+`JAVA_OPTS=-DprotocolAndHost=http://localhost:8080 -Dhapi.properties=/path/to/custom/hapi.properties`
 
 If you need to configure both DSTU3 and R4 simultaneously, use the version specific hapi.properties properties:
 
-```
-CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties.DSTU3=/path/to/custom/dstu3/hapi.properties -Dhapi.properties.R4=/path/to/custom/r4/hapi.properties
-```
-
+`CATALINA_OPTS="${CATALINA_OPTS} -DprotocolAndHost=http://localhost:8080 -Dhapi.properties.DSTU3=/path/to/custom/dstu3/hapi.properties -Dhapi.properties.R4=/path/to/custom/r4/hapi.properties`
 
 ## Docker
-The CQF Ruler is also available in the form of a Linux Docker container that contains an instance of the CQF Ruler running in a Jetty server. This is a publicly available container - contentgroup/cqf-ruler. 
+
+The CQF Ruler is also available in the form of a Linux Docker container that contains an instance of the CQF Ruler running in a Jetty server. This is a publicly available container - alphora/cqf-ruler.
 
 With a Docker instance installed that supports Linux containers (see the Docker documentation [here](https://docs.docker.com) for installation instructions), you can install and run the container by issuing the following Docker commands at the command line:
 
-```
-docker pull contentgroup/cqf-ruler
-docker run -p 8080:8080 contentgroup/cqf-ruler
+```bash
+docker pull alphora/cqf-ruler
+docker run -p 8080:8080 alphora/cqf-ruler
 ```
 
-This should pull the latest version of the container - contentgroup/cqf-ruler - and start the instance with the CQF Ruler being exposed on port 8080. 
+This should pull the latest version of the container - alphora/cqf-ruler - and start the instance with the CQF Ruler being exposed on port 8080.
 
 The docker container runs two instances of the cqf-ruler side-by-side, one for DSTU3 and one for R4, exposing them at `http://localhost:8080/cqf-ruler-dstu3` or `http://localhost:8080/cqf-ruler-r4`. For ease of configuration, the docker container exposes two environment variables for configuring the server address:
 
@@ -103,7 +100,7 @@ If you set either of those properties the docker container will generate the app
 docker run -p 8081:8080 \
 -e SERVER_ADDRESS_DSTU3="http://localhost:8081/cqf-ruler-dstu3/fhir" \ 
 -e SERVER_ADDRESS_R4="http://localhost:8081/cqf-ruler-r4/fhir" \
-contentgroup/cqf-ruler
+alphora/cqf-ruler
 ```
 
 Additionally, if you need more advanced configuration, you can create a custom hapi.properties file and mount it into the container. The same rules of precedence for selecting version specific hapi.properties files apply.
@@ -111,7 +108,7 @@ Additionally, if you need more advanced configuration, you can create a custom h
 ```bash
 docker run -p 8080:8080 \
 -v /path/to/custom/hapi.properties:/var/lib/jetty/webapps/config/r4.properties \
-contentgroup/cqf-ruler
+alphora/cqf-ruler
 ```
 
 _*If these deployment options are not satisfactory for your system, please raise an issue in this repository and we  will make every effort to come up with a solution. Additionally, contributions are always welcomed and encouraged._

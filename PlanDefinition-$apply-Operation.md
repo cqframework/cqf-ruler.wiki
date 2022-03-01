@@ -1,28 +1,30 @@
 The PlanDefinition [$apply](http://hl7.org/fhir/plandefinition-operations.html#apply) operation iterates through a PlanDefinition's actions and dynamically creates a [CarePlan](http://hl7.org/fhir/careplan.html) based on the action's condition criteria.
 
 ## Usage
+
 - Locally
   - Build project: `mvn install`
   - Spin up server: `mvn -Djetty.http.port=XXXX jetty:run`
   - Load the PlanDefinition and any resources it references.
-  - Make request: 
-    ```
-    http://localhost:8080/cqf-ruler/baseDstu3/PlanDefinition/ID/$apply
-    ```
+  - Make request:
+
+    <http://localhost:8080/cqf-ruler/fhir/PlanDefinition/ID/$apply>
+
 - Remotely
-  - Load the PlanDefinition and any resources it references into http://measure.eval.kanvix.com/cqf-ruler/baseDstu3.
-  - Make request: 
-    ```
-    http://measure.eval.kanvix.com/cqf-ruler/baseDstu3/PlanDefinition/ID/$apply
-    ```
+  - Load the PlanDefinition and any resources it references into <https://cqm-sandbox.alphora.com/fhir>.
+  - Make request:
+
+    <https://cqm-sandbox.alphora.com/fhir/PlanDefinition/ID/$apply>
 
 ## Example
+
 - Load the following files into your local cqf-ruler implementation or the publicly available server:
   - [Library](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/test/resources/org/opencds/cqf/plandefinition-apply-library.json)
   - [PlanDefinition](https://raw.githubusercontent.com/DBCG/cqf-ruler/master/src/test/resources/org/opencds/cqf/plandefinition-apply.json)
 - GET `[Base]/PlanDefinition/apply-example/$apply`
 - You should get the following response:
-  ```
+
+  ```json
   {
     "resourceType": "CarePlan",
     "definition": [

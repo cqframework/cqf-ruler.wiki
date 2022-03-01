@@ -1,7 +1,9 @@
 # $cpg-next-step
+
 The focus of the cpg-next-step operation is to provide clinical decision support using the Questionnaire and QuestionnaireResponse FHIR resources. The operation is triggered by POSTing a QuestionnaireResponse resource, which references the Questionnaire that holds the necessary questions to be answered by the user, to the operation with a status of 'in-progress'.
 
 ## Usage
+
 POST: `{fhirServerBase}/QuestionnaireResponse/$cpg-next-step`
 
 BODY: ```{ "resourceType": "QuestionnaireResponse", "status": "in-progress", "questionnaire": "Questionnaire/<questionnaireId>*", ... }```
@@ -9,10 +11,12 @@ BODY: ```{ "resourceType": "QuestionnaireResponse", "status": "in-progress", "qu
 *The id of the Questionnaire that you would like to complete. (A Questionnaire Resource with this id must exist on the server)
 
 ## Workflow
-To initiate the workflow for a particular Questionnaire, you will post a QuestionnaireResponse resource embedded in Parameters resource in the body of the $cpg-next-step Operation request. 
+
+To initiate the workflow for a particular Questionnaire, you will post a QuestionnaireResponse resource embedded in Parameters resource in the body of the $cpg-next-step Operation request.
 
 For example:
-```
+
+```json
 {
   "resourceType": "Parameters",
   "parameter": [
@@ -36,14 +40,16 @@ For example:
 ```
 
 This initial QuestionnaireResponse has the following constraints:
+
 * The Subject reference must contain a reference to a Patient resource that exists on the server.
 * The Encounter reference must contain a reference to an Encounter resource that exists on the server.
 * The Status code value must be `in-progress`.
 
-In the above example, the `Questionnaire/anc-recommendation-a2` Questionnaire is being requested in context of the 'Patient/mom' Patient and the `Encounter/mom-first-contact` encounter. These resources must exist on the server. The response to this request will be a Questionnaire with a list of questions that must be answered by the user in order to provide Clinical Decision Support (CDS). 
+In the above example, the `Questionnaire/anc-recommendation-a2` Questionnaire is being requested in context of the 'Patient/mom' Patient and the `Encounter/mom-first-contact` encounter. These resources must exist on the server. The response to this request will be a Questionnaire with a list of questions that must be answered by the user in order to provide Clinical Decision Support (CDS).
 
 An example Questionnaire resource response from the initial request:
-```
+
+```json
 {
   "resourceType": "Questionnaire",
   "id": "anc-recommendation-a2",
@@ -113,7 +119,8 @@ An example Questionnaire resource response from the initial request:
 Once the questions from the Questionnaire have been answered, they should be returned in the form of a QuestionnaireResponse with a Status code of `complete`.
 
 For example:
-```
+
+```json
 {
   "resourceType": "Parameters",
   "parameter": [
@@ -173,7 +180,7 @@ When the server receives this completed QuestionnaireResponse, it will create th
 
 Once the Questionnaire is completed and the PlanDefinition applied, the response will be a CarePlan resource like the following:
 
-```
+```json
 {
   "resourceType": "CarePlan",
   "instantiatesCanonical": [
