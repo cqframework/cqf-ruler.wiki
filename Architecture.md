@@ -75,13 +75,13 @@ The Docker image runs the CQF ruler as a Spring Boot application with an embedde
 
 Spring is a popular DI framework that's used throughout the HAPI FHIR Server and the CQF Ruler. Spring config files define a set of "Beans" which are instances of classes. The root configuration for the CQF Ruler is defined this way.
 
-[Github](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/r4/src/main/java/org/opencds/cqf/r4/config/FhirServerConfigR4.java?plain=1)
+[Github](https://github.com/DBCG/cqf-ruler/blob/master/core/src/main/java/org/opencds/cqf/ruler/Application.java#L43)
 
 ### CQF Ruler Server
 
 The core CQF Ruler Server is a subclass of the standard HAPI FHIR Servlet that instantiates the CQF Ruler Operation Providers in addition to the standard HAPI Resource Providers
 
-[Github](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/r4/src/main/java/org/opencds/cqf/r4/servlet/BaseServlet.java?plain=1)
+[Github](https://github.com/DBCG/cqf-ruler/blob/master/core/src/main/java/org/opencds/cqf/ruler/Server.java#L34)
 
 ### HAPI Resource Providers
 
@@ -101,17 +101,13 @@ The HAPI FHIR Server provides an API for adding new FHIR operations to the serve
 
 The CQF Ruler operation providers implement various extended FHIR operations, with a particular focus on those related to CQL. The specifications for those operations are found in the FHIR Clinical Reasoning Module and CPG IG
 
-The full set of providers can be seen at:
+The providers are defined in plugins, which are loaded via a marker interface:
 
-[Github](https://github.com/DBCG/cqf-ruler/tree/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/r4/src/main/java/org/opencds/cqf/r4/providers)
-
-That set of providers is instantiated via Spring:
-
-[Github](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/r4/src/main/java/org/opencds/cqf/r4/config/FhirServerConfigR4.java?plain=1#L97)
+[Github](https://github.com/DBCG/cqf-ruler/blob/master/core/src/main/java/org/opencds/cqf/ruler/Server.java#L114)
 
 The specific operations on those providers are registered and mapped to REST APIs via an annotation framework defined by HAPI. An example can be seen here:
 
-[Github](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/r4/src/main/java/org/opencds/cqf/r4/providers/QuestionnaireProvider.java?plain=1#L30)
+[Github](https://github.com/DBCG/cqf-ruler/blob/63b2a6c2067ae2eb1e8b811a73c63beac2fdfe40/plugin/cr/src/main/java/org/opencds/cqf/ruler/cr/r4/provider/CollectDataProvider.java#L47)
 
 ### Core CQL Modules
 
@@ -149,21 +145,21 @@ LibraryContentProvider: [Github](https://github.com/DBCG/cql-evaluator/blob/mast
 
 FhirDal: [Github](https://github.com/DBCG/cql-evaluator/blob/master/evaluator.fhir/src/main/java/org/opencds/cqf/cql/evaluator/fhir/dal/FhirDal.java)
 
-### HAPI CQL Interface Implementations
+### CQL Interface Implementations
 
 HAPI ships with most of the implementations of the CQL interfaces necessary to run CQL on the HAPI platform. HAPI also includes an ELM caching layer that caches ELM on the first translation of CQL, and expires the cache whenever the underlying FHIR library resource has changed.
 
-JPATerminologyProvider: [Github](https://github.com/hapifhir/hapi-fhir/blob/master/hapi-fhir-jpaserver-cql/src/main/java/ca/uhn/fhir/cql/r4/provider/JpaTerminologyProvider.java)
+JpaTerminologyProvider: [Github](https://github.com/DBCG/cqf-ruler/blob/master/plugin/cql/src/main/java/org/opencds/cqf/ruler/cql/JpaTerminologyProvider.java)
 
-JPAFhirRetrieveProvider: [Github](https://github.com/hapifhir/hapi-fhir/blob/master/hapi-fhir-jpaserver-cql/src/main/java/ca/uhn/fhir/cql/common/retrieve/JpaFhirRetrieveProvider.java)
+JpaFhirRetrieveProvider: [Github](https://github.com/DBCG/cqf-ruler/blob/master/plugin/cql/src/main/java/org/opencds/cqf/ruler/cql/JpaFhirRetrieveProvider.java)
 
 NOTE: RetrieveProvider is a subset of the DataProvider interface.
 
-LibraryContentProvider: [Github](https://github.com/hapifhir/hapi-fhir/blob/master/hapi-fhir-jpaserver-cql/src/main/java/ca/uhn/fhir/cql/common/provider/LibraryContentProvider.java)
+LibraryContentProvider: [Github](https://github.com/DBCG/cqf-ruler/blob/master/plugin/cql/src/main/java/org/opencds/cqf/ruler/cql/JpaLibraryContentProvider.java)
 
-FhirDal: [Github](https://github.com/DBCG/cqf-ruler/blob/feature-stratification/r4/src/main/java/org/opencds/cqf/r4/evaluation/RulerFhirDal.java)
+FhirDal: [Github](https://github.com/DBCG/cqf-ruler/blob/master/plugin/cql/src/main/java/org/opencds/cqf/ruler/cql/JpaFhirDal.java)
 
-ELM Cache: [Github](https://github.com/hapifhir/hapi-fhir/blob/090a8b08216e3181eb1b80ff294b948e5f0f7129/hapi-fhir-jpaserver-cql/src/main/java/ca/uhn/fhir/cql/r4/listener/ElmCacheResourceChangeListener.java)
+ELM Cache: [Github](https://github.com/DBCG/cqf-ruler/blob/master/plugin/cql/src/main/java/org/opencds/cqf/ruler/cql/ElmCacheResourceChangeListener.java)
 
 ## Operations
 
