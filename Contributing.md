@@ -9,7 +9,7 @@ All new development takes place on `<feature>` branches off `master`. Once featu
 
 Changes to the `master` branch must be done through an approved PR. Delete branches after merging to keep the repository clean.
 
-See [Release Process](/Release-Process) for related information.
+See [Release Process](Release-Process) for related information.
 
 ## Coding Conventions
 

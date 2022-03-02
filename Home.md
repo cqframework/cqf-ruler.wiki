@@ -35,12 +35,12 @@ Visit the pages linked in the sidebar for more information.
 
 ## Deployment
 
-See the [Deployment](/Deployment) page for more information.
+See the [Deployment](Deployment) page for more information.
 
 ## Architecture
 
-See the [Architecture](/Architecture) page for more information.
+See the [Architecture](Architecture) page for more information.
 
 ## Migrating from Prior Versions
 
-CQF Ruler 0.5.0+ contains major breaking changes. See the [Migration Guide](/Migration-Guide) for guidance on how to update.
+CQF Ruler 0.5.0+ contains major breaking changes. See the [Migration Guide](Migration-Guide) for guidance on how to update.

@@ -55,23 +55,21 @@ The plugin system is very simple and naive. Plugins are expected to be well-beha
 
 #### Plugins Conventions
 
-See [Plugins](/Contributing#Plugins) on the Contributing page for conventions related to plugins.
+See [Plugins](Contributing#Plugins) on the Contributing page for conventions related to plugins.
 
 #### Plugin Testing
 
-See [Testing](/Contributing#Testing) on the Contributing page for guidance on how to write tests for Plugins.
+See [Testing](Contributing#Testing) on the Contributing page for guidance on how to write tests for Plugins.
 
 ## CQF Ruler Architecture
 
 ![CQF Ruler](images/diagrams/ref.cqf-ruler.architecture.drawio.svg)
 
-### Jetty
+### Tomcat
 
-Embedded into the CQF Ruler Docker image is an instance of Jetty, which is a Java/JakartaEE compliant Java app server. The Jetty server self-configures based on the content of the CQF Ruler war. The configuration tells Jetty to use the Spring config classes to start the CQF Ruler and to map it to the /cqf-ruler/fhir endpoint.
+The Docker image runs the CQF ruler as a Spring Boot application with an embedded Tomcat server, which is a Java/JakartaEE compliant Java app server. The Tomcat server self-configures based on the content of the CQF Ruler war. The configuration tells Tomcat to expose the cqf-ruler as the root web application
 
-[Github Dockerfile](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/Dockerfile?plain=1#L13)
-
-[Github Jetty Config](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/Dockerfile?plain=1#L13)
+[Github Dockerfile](https://github.com/DBCG/cqf-ruler/blob/master/Dockerfile)
 
 ### Spring
 
@@ -79,9 +77,9 @@ Spring is a popular DI framework that's used throughout the HAPI FHIR Server and
 
 [Github](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/r4/src/main/java/org/opencds/cqf/r4/config/FhirServerConfigR4.java?plain=1)
 
-### BaseServlet
+### CQF Ruler Server
 
-BaseServlet is a subclass of the standard HAPI FHIR Servlet that instantiates the CQF Ruler Operation Providers in addition to the standard HAPI Resource Providers
+The core CQF Ruler Server is a subclass of the standard HAPI FHIR Servlet that instantiates the CQF Ruler Operation Providers in addition to the standard HAPI Resource Providers
 
 [Github](https://github.com/DBCG/cqf-ruler/blob/05cbbefe1102e8d05856e8fc0ac0fd4cae73c4b5/r4/src/main/java/org/opencds/cqf/r4/servlet/BaseServlet.java?plain=1)
 
