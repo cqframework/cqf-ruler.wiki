@@ -1,14 +1,14 @@
 This walkthrough builds on the [Quality Measure Evaluation Walkthrough](Quality-Measure-Evaluation-Walkthrough), using the same patient:
 
-[denom-cms124-stu3](https://cqm-sandbox.alphora.com/fhir/Patient/denom-cms124-stu3)
+[denom-cms124-stu3](https://cloud.alphora.com/sandbox/r4/cqm/fhir/Patient/denom-cms124-stu3)
 
 And the same CCS Measure Evaluation Result:
 
-[CCS Measure Evaluation](https://cqm-sandbox.alphora.com/fhir/Measure/measure-exm124-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
+[CCS Measure Evaluation](https://cloud.alphora.com/sandbox/r4/cqm/fhir/Measure/measure-exm124-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
 
 Consider another Preventive Care and Screening Measure:
 
-[Breast Cancer Screening](https://cqm-sandbox.alphora.com/fhir/Measure/measure-exm125-FHIR3)
+[Breast Cancer Screening](https://cloud.alphora.com/sandbox/r4/cqm/fhir/Measure/measure-exm125-FHIR3)
 
 Here again, the Measure resource identifies CQL expressions that define the population criteria for the measure:
 
@@ -20,24 +20,24 @@ Here again, the Measure resource identifies CQL expressions that define the popu
 
 In this measure, the numerator is looking for a mammography procedure. Again, the measure uses a value set to identify known codes identifying mammography procedures. Note the use of a "grouping" value set here:
 
-[Mammography Valueset](https://cqm-sandbox.alphora.com/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1018)
+[Mammography Valueset](https://cloud.alphora.com/sandbox/r4/cqm/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1018)
 
 It is a best-practice in value set development to draw codes from a single code system, rather than multiple code systems, and then use a "grouping" value set to bring multiple code systems together.
 
 The query for Procedure for this patient in the Mammography value set returns no results:
 
-[Procedure in Mammography](https://cqm-sandbox.alphora.com/fhir/Procedure?patient=denom-cms124-stu3&code:in=2.16.840.1.113883.3.464.1003.108.12.1018)
+[Procedure in Mammography](https://cloud.alphora.com/sandbox/r4/cqm/fhir/Procedure?patient=denom-cms124-stu3&code:in=2.16.840.1.113883.3.464.1003.108.12.1018)
 
 As a result, the patient is not in the numerator, as shown in the result of the BCS evaluation:
 
-[BCS Measure Evaluation](https://cqm-sandbox.alphora.com/fhir/Measure/measure-exm125-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
+[BCS Measure Evaluation](https://cloud.alphora.com/sandbox/r4/cqm/fhir/Measure/measure-exm125-FHIR3/$evaluate-measure?patient=denom-cms124-stu3&periodStart=2019-01&periodEnd=2019-12)
 
 Both of these measures, BCS and CCS, are "Preventive Care and Screening" measures, as indicated with the "topic" element in each Measure. We can search for all measures in this category:
 
-[Preventive Care and Screening Measures](https://cqm-sandbox.alphora.com/fhir/Measure?topic:text=Preventive%20Care%20and%20Screening)
+[Preventive Care and Screening Measures](https://cloud.alphora.com/sandbox/r4/cqm/fhir/Measure?topic:text=Preventive%20Care%20and%20Screening)
 
 Which is what the $care-gaps operation does:
 
-[Care Gaps Operation](https://cqm-sandbox.alphora.com/fhir/Measure/$care-gaps?patient=denom-cms124-stu3&topic=Preventive%20Care%20and%20Screening&periodStart=2019-01&periodEnd=2019-12)
+[Care Gaps Operation](https://cloud.alphora.com/sandbox/r4/cqm/fhir/Measure/$care-gaps?patient=denom-cms124-stu3&topic=Preventive%20Care%20and%20Screening&periodStart=2019-01&periodEnd=2019-12)
 
 The result of this operation is a document containing an entry for each Measure where the patient is, according to the improvement notation for the measure, outside of the measure. In this case, the improvement notation for both measures is positive, so if the patient is _not_ in the numerator, it represents a gap in care, and the report includes the entry.
