@@ -3,18 +3,16 @@ The PlanDefinition [$apply](http://hl7.org/fhir/plandefinition-operations.html#a
 ## Usage
 
 - Locally
-  - Build project: `mvn install`
-  - Spin up server: `mvn -Djetty.http.port=XXXX jetty:run`
   - Load the PlanDefinition and any resources it references.
   - Make request:
 
-    <http://localhost:8080/cqf-ruler/fhir/PlanDefinition/ID/$apply>
+    <http://localhost:8080/fhir/PlanDefinition/ID/$apply>
 
 - Remotely
   - Load the PlanDefinition and any resources it references into <https://cqm-sandbox.alphora.com/fhir>.
   - Make request:
 
-    <https://cqm-sandbox.alphora.com/fhir/PlanDefinition/ID/$apply>
+    <https://cloud.alphora.com/sandbox/r4/cqm/fhir/PlanDefinition/ID/$apply>
 
 ## Example
 
