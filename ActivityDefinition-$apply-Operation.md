@@ -3,14 +3,12 @@ The ActivityDefinition $apply operation returns a resource, which is specified b
 ## Usage
 
 - Locally
-  - Build project: `mvn install`
-  - Spin up server: `mvn -Djetty.http.port=XXXX jetty:run`
   - Load the ActivityDefinition and any resources it references.
-  - Make request: `http://localhost:8080/cqf-ruler/fhir/ActivityDefinition/ID/$apply`
+  - Make request: `http://localhost:8080/fhir/ActivityDefinition/ID/$apply`
 - Remotely
-  - Load the ActivityDefinition and any resources it references into <https://cqm-sandbox.alphora.com/fhir>.
+  - Load the ActivityDefinition and any resources it references into <https://cloud.alphora.com/sandbox/r4/cqm/fhir>.
   - Make request:
-    <https://cqm-sandbox.alphora.com/fhir/ActivityDefinition/ID/$apply>
+    <https://cloud.alphora.com/sandbox/r4/cqm/fhir/ActivityDefinition/ID/$apply>
 
 ## Example
 
