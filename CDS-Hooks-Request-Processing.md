@@ -8,10 +8,10 @@ The cqf-ruler currently supports the following hooks:
 
 ## Usage
 
-- Discovery url: `https://cqm-sandbox.alphora.com/cds-services`
+- Discovery url: `https://cloud.alphora.com/sandbox/r4/cqm/cds-services`
 - CDS Request:
 
-  `https://cqm-sandbox.alphora.com/cds-services/{user defined cds service name}`
+  `https://cloud.alphora.com/sandbox/r4/cqm/cds-services/{user defined cds service name}`
 
 ## PlanDefinition to CarePlan to CDS Cards
 
@@ -214,7 +214,7 @@ In previous implementations for CDS Hooks request resolution, standardized CQL e
 
 - Click Add CDS Service from the CDS Services dropdown
   - Use the following discovery endpoint:
-    `https://cqm-sandbox.alphora.com/cds-services`
+    `https://cloud.alphora.com/sandbox/r4/cqm/cds-services`
 
 - Click the Rx View button
 - If not already selected, click on the `cdc-opioid-guidance` service in the CDS Service Exchange view
