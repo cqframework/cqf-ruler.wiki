@@ -9,7 +9,7 @@ The PlanDefinition [$apply](http://hl7.org/fhir/plandefinition-operations.html#a
     <http://localhost:8080/fhir/PlanDefinition/ID/$apply>
 
 - Remotely
-  - Load the PlanDefinition and any resources it references into <https://cqm-sandbox.alphora.com/fhir>.
+  - Load the PlanDefinition and any resources it references into <https://cloud.alphora.com/sandbox/r4/cqm/fhir>.
   - Make request:
 
     <https://cloud.alphora.com/sandbox/r4/cqm/fhir/PlanDefinition/ID/$apply>
