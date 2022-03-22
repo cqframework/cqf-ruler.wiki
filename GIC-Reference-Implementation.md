@@ -34,4 +34,4 @@ Touchstone tests:
 * Data: input\tests\Scenarios
 * Test Scenarios: input\tests\Touchstone\FHIRSandbox\DaVinci\FHIR4-0-1-DEQM-GIC\Care-Gaps-3-0-0\04-Parameters
 
-Example: <http://gic-sandbox.alphora.com/fhir/Measure/$care-gaps?periodStart=2019-01-01&periodEnd=2019-12-31&status=open-gap&status=closed-gap&measureId=measure-EXM130-7.3.000&subject=Patient/caregaps-parameters-standard>
+Example: <https://cloud.alphora.com/sandbox/r4/gic/fhir/Measure/$care-gaps?periodStart=2019-01-01&periodEnd=2019-12-31&status=open-gap&status=closed-gap&measureId=measure-EXM130-7.3.000&subject=Patient/caregaps-parameters-standard>
