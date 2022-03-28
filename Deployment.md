@@ -65,7 +65,11 @@ The cqf-ruler server is packaged as a runnable `war` file. Java app servers such
 
 The setup for each server is specific to that particular server, so please see the appropriate documentation for your server.
 
-NOTE: If these deployment options are not satisfactory for your system, please raise an issue in this repository and we  will make every effort to come up with a solution. Additionally, contributions are always welcomed and encouraged.
+NOTE: If these deployment options are not satisfactory for your system, please raise an issue in this repository and we will make every effort to come up with a solution. Additionally, contributions are always welcomed and encouraged.
+
+## System Hardware Requirements
+
+The cqf-ruler should be given a minimum of 2 cores and 4 GB of ram based on practical experience. Fewer cores or less ram will result in poor performance.
 
 ## Configuration
 
