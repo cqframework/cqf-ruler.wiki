@@ -26,6 +26,26 @@ In prior versions of the cqf-ruler there were two distinct servers available, on
 
 Any URLs referencing a cqf-ruler API should be pointed at `<base>/fhir` (or `<base>/cds-services` as appropriate).
 
+If needed for backwards compatibility the base context path of the cqf-ruler container can be set using the `SERVER_SERVLET_CONTEXT_PATH` environment variable. See the example `docker-compose` file below:
+
+```yaml
+version: '3.2'
+services:
+  ########################
+  # CQF-Ruler
+  ########################
+  cqf-ruler:
+    image: "alphora/cqf-ruler:latest"
+    container_name: "cqf-ruler"
+    restart: always
+    ports:
+      - 80:8080
+    environment:
+      - HAPI_FHIR_SERVER_ADDRESS=http://localhost/cqf-ruler-r4/fhir
+      - HAPI_FHIR_TESTER_HOME_SERVER_ADDRESS=http://localhost/cqf-ruler-r4/fhir
+      - SERVER_SERVLET_CONTEXT_PATH=/cqf-ruler-r4
+```
+
 ## Configuration
 
 Configuration used to be managed primarily through mounting `hapi.properties` files to the cqf-ruler container which contained the appropriate configuration options. This made it incompatible with some container runtimes such as `podman`. The current version of the cqf-ruler now follows the pattern established by the upstream `hapi-fhir-jpaserver-starter` project and uses a standard approach provided by the Spring framework to read configuration from environment variables. This means that nearly all configuration can simply be done with flags provided to the cqf-ruler container launch, and that all the configuration documentation available on the `hapi-fhir` [wiki](https://github.com/hapifhir/hapi-fhir-jpaserver-starter/wiki/Configuration) applies equally to the ruler.
