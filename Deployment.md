@@ -1,6 +1,6 @@
 ## Overview
 
-The cqf-ruler is built as a executable `war` file (using Spring Boot) and also packaged as a Docker container. This provides 3 ways to host server:
+The cqf-ruler is built as an executable `war` file (using Spring Boot) and also packaged as a Docker container. This provides 3 ways to host server:
 
 * Running the war directly
 * Using Docker
@@ -15,7 +15,7 @@ The two most commonly used configuration parameters are:
 | hapi.fhir.fhir_version | R4 | DSTU2, DSTU3, R4, R5 |
 | server_address | `http://localhost:8080` | any valid url |
 
-The means the cqf-ruler will start running at `localhost:8080` in FHIR `R4` mode by default.
+This means the cqf-ruler will start running at `localhost:8080` in FHIR `R4` mode by default.
 
 See [Configuration](#configuration) for more details.
 
@@ -48,12 +48,12 @@ docker run -p 8081:8080 \
 alphora/cqf-ruler
 ```
 
-Additionally, if you need more advanced configuration, you can create a custom `application.yml` file and mount it into the container.
+Additionally, if you need advanced configuration, you can create a custom `application.yaml` file and mount it into the container.
 
 ```bash
 docker run -p 8080:8080 \
--e SPRING_CONFIG_LOCATION=file:/config/application.yml
--v /path/to/custom/application.yml:config/application.yml \
+-e SPRING_CONFIG_LOCATION=file:/config/application.yaml
+-v /path/to/custom/application.yaml:config/application.yaml \
 alphora/cqf-ruler
 ```
 
@@ -84,16 +84,16 @@ As an example, to run the cqf-ruler from a docker container in dstu3 mode, use t
 
 ### Spring Config File
 
-Alternatively, configuration can be put in their own `application.yml file` and you can tell the cqf-ruler  to look for the configuration by specifying an environment variable:
+Alternatively, the configuration can be put in its own `application.yaml file` and you can tell the cqf-ruler to look for the configuration by specifying an environment variable:
 
-`SPRING_CONFIG_LOCATION=file:/some/directory/for/the/application.yml`
+`SPRING_CONFIG_LOCATION=file:/some/directory/for/the/application.yaml`
 
-_**NOTE:**_ The `application.yml` file only configures the cqf-ruler application. If you're using an application server as opposed to Spring Boot, your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
+_**NOTE:**_ The `application.yaml` file only configures the cqf-ruler application. If you're using an application server as opposed to Spring Boot, your application server (jetty, tomcat, etc) must be configured to serve the application at a domain, port, and path that matches the application configuration.
 
 ### CQL Logging
 
-The cqf-ruler supports debug logging of the embedded CQL engine. To enable this, use the following in the hapi.properties file:
+The cqf-ruler supports debug logging of the embedded CQL engine. To enable this use the following configuration property:
 
 ```yaml
-hapi.fhir.cql_logging_enabled=true
+hapi.fhir.cql.engine.debug_logging_enabled=true
 ```
