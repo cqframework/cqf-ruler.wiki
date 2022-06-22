@@ -36,6 +36,8 @@ If using VS Code, the Sonarlint plugin will be suggested to help detect issues e
 
 The `cqf-ruler-test` project provides scaffolding for unit and integration tests. Contributed code should generally have good test coverage, though a formal standard has not yet been established. See the [example plugin](https://github.com/DBCG/cqf-ruler/tree/master/example/src/test/java/com/example) for a demonstration of basic integration tests.
 
+The extended test integration class  `RestIntegrationTest` has database reset method with annotation `@AfterAll`. This it could be possible that tests residing in same suite will share resources. Therefore it is recommended to test individual test individually to pass while development in progress incrementally.
+
 Configuration settings for integration tests should be implemented in the `properties` element of the `SpringBootTest` annotation.
 
 Example:
