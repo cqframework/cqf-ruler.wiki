@@ -2,6 +2,8 @@
 
 ### $process-message-bundle
 
+_This operation is an extension of the base [$process-message](http://hl7.org/fhir/OperationDefinition/MessageHeader-process-message) operation found in the [FHIR Clinical Reasoning Module](https://hl7.org/fhir/clinicalreasoning-module.html)_
+
 `[base]/$process-message-bundle`
 
 [Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#process-message-bundle)
@@ -19,6 +21,18 @@ The effect of invoking this operation is to retrieve line list data related to p
 ## Clinical Practice Guideline Operations
 
 The following operations are defined in the [Clinical Practice Guideline Implementation Guide](http://hl7.org/fhir/uv/cpg/).
+
+### $apply
+
+_This operation is an extension of the base [$apply](http://hl7.org/fhir/OperationDefinition/PlanDefinition-apply) operation found in the [FHIR Clinical Reasoning Module](https://hl7.org/fhir/clinicalreasoning-module.html)_
+
+[PlanDefinition Operation Definition](http://hl7.org/fhir/uv/cpg/OperationDefinition/cpg-plandefinition-apply)
+
+`[base]/PlanDefinition/$apply`
+
+`[base]/PlanDefinition/[id]/$apply`
+
+[Examples]()
 
 ### $cql
 
