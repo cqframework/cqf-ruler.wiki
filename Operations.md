@@ -68,7 +68,7 @@ The following operations are defined in the [FHIR Clinical Reasoning Module](htt
 
 `[base]/ActivityDefinition/[id]/$apply`
 
-[Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#apply)
+[Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#apply-1)
 
 The result of invoking this operation is a resource of the type specified by the activity definition, with all the definitions resolved as appropriate for the type of resource. Any dynamicValue elements will be evaluated (in the order in which they appear in the resource) and the results applied to the returned resource. If the ActivityDefinition includes library references, those libraries will be available to the evaluated expressions. If those libraries have parameters, those parameters will be bound by name to the parameters given to the operation. In addition, parameters to the $apply operation are available within dynamicValue expressions as context variables, accessible by the name of the parameter, prefixed with a percent (%) symbol. Note that result of this operation is transient (i.e. none of the resources created by the operation are persisted in the server, they are all returned as contained resources in the result). The result effectively represents a proposed set of activities, and it is up to the caller to determine whether and how those activities are actually carried out.
 
@@ -78,7 +78,7 @@ The result of invoking this operation is a resource of the type specified by the
 
 `[base]/PlanDefinition/[id]/$apply`
 
-[Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#apply)
+[Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#apply-1)
 
 The result of this operation is a CarePlan or RequestGroup resource. The RequestGroup will have actions for each of the applicable actions in the plan based on evaluating the applicability condition in context. For each applicable action, the definition is applied as described in the $apply operation of the ActivityDefinition resource, and the resulting resource is added as an activity to the CarePlan. The result effectively represents a proposed set of activities, and it is up to the caller to determine whether and how those activities are actually carried out.
 
