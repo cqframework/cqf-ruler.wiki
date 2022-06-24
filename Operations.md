@@ -32,7 +32,7 @@ _This operation is an extension of the base [$apply](http://hl7.org/fhir/Operati
 
 `[base]/PlanDefinition/[id]/$apply`
 
-[Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#apply-)
+[Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#apply)
 
 ### $cql
 
