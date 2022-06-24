@@ -1,18 +1,4 @@
-## ActivityDefinition Operations
-
-### $apply
-
-[Operation Definition](http://hl7.org/fhir/OperationDefinition/ActivityDefinition-apply)
-
-`[base]/ActivityDefinition/$apply`
-
-`[base]/ActivityDefinition/[id]/$apply`
-
-[Examples]()
-
-The result of invoking this operation is a resource of the type specified by the activity definition, with all the definitions resolved as appropriate for the type of resource. Any dynamicValue elements will be evaluated (in the order in which they appear in the resource) and the results applied to the returned resource. If the ActivityDefinition includes library references, those libraries will be available to the evaluated expressions. If those libraries have parameters, those parameters will be bound by name to the parameters given to the operation. In addition, parameters to the $apply operation are available within dynamicValue expressions as context variables, accessible by the name of the parameter, prefixed with a percent (%) symbol. Note that result of this operation is transient (i.e. none of the resources created by the operation are persisted in the server, they are all returned as contained resources in the result). The result effectively represents a proposed set of activities, and it is up to the caller to determine whether and how those activities are actually carried out.
-
-## Bundle Operations
+## Case Reporting Operations
 
 ### $process-message-bundle
 
@@ -22,19 +8,27 @@ The result of invoking this operation is a resource of the type specified by the
 
 The effect of invoking this operation is to process a message bundle according to the definition of the event in the message header and return one or more response messages.
 
-## Library Operations
+### $extract-line-list-data
 
-### $data-requirements
-
-[Operation Definition](http://hl7.org/fhir/OperationDefinition/Library-data-requirements)
-
-`[base]/$data-requirements`
-
-`[base]/Library/[id]/$data-requirements`
+`[base]/MeasureReport/$extract-line-list-data`
 
 [Examples]()
 
-The effect of invoking this operation is to determine the aggregate set of data requirements and dependencies for a given target resource. The result is a Library resource with a type of module-definition that contains all the parameter definitions and data requirements of the target resource and any libraries referenced by it.
+The effect of invoking this operation is to retrieve line list data related to patients with a particular chronic disease given the data elements contained in the MeasureReport.
+
+## Clinical Practice Guideline Operations
+
+The following operations are defined in the [Clinical Practice Guideline Implementation Guide](http://hl7.org/fhir/uv/cpg/).
+
+### $cql
+
+[Operation Definition](http://hl7.org/fhir/uv/cpg/OperationDefinition/cpg-cql)
+
+`[base]/$cql`
+
+[Examples]()
+
+The effect of invoking this operation is to evaluate a CQL expression. The result of evaluating the given expression, returned as a FHIR type, either a resource, or a FHIR-defined type corresponding to the CQL return type. If the result is a List of resources, the result will be a Bundle. If the result is a CQL system-defined or FHIR-defined type, the result is returned as a Parameters resource.
 
 ### $evaluate
 
@@ -48,7 +42,31 @@ The effect of invoking this operation is to determine the aggregate set of data 
 
 The result of invoking this operation is to evaluate each named expression defined in the library. The value of each expression is returned as a FHIR type, either a resource, or a FHIR-defined type corresponding to the CQL return type. If the result of an expression is a list of resources, that parameter will be repeated for each element in the result.
 
-## Measure Operations
+## Clinical Reasoning Operations
+
+The following operations are defined in the [FHIR Clinical Reasoning Module](https://hl7.org/fhir/clinicalreasoning-module.html).
+
+### $apply
+
+[ActivityDefinition Operation Definition](http://hl7.org/fhir/OperationDefinition/ActivityDefinition-apply)
+
+`[base]/ActivityDefinition/$apply`
+
+`[base]/ActivityDefinition/[id]/$apply`
+
+[Examples]()
+
+The result of invoking this operation is a resource of the type specified by the activity definition, with all the definitions resolved as appropriate for the type of resource. Any dynamicValue elements will be evaluated (in the order in which they appear in the resource) and the results applied to the returned resource. If the ActivityDefinition includes library references, those libraries will be available to the evaluated expressions. If those libraries have parameters, those parameters will be bound by name to the parameters given to the operation. In addition, parameters to the $apply operation are available within dynamicValue expressions as context variables, accessible by the name of the parameter, prefixed with a percent (%) symbol. Note that result of this operation is transient (i.e. none of the resources created by the operation are persisted in the server, they are all returned as contained resources in the result). The result effectively represents a proposed set of activities, and it is up to the caller to determine whether and how those activities are actually carried out.
+
+[PlanDefinition Operation Definition](http://hl7.org/fhir/OperationDefinition/PlanDefinition-apply)
+
+`[base]/PlanDefinition/$apply`
+
+`[base]/PlanDefinition/[id]/$apply`
+
+[Examples]()
+
+The result of this operation is a CarePlan or RequestGroup resource. The RequestGroup will have actions for each of the applicable actions in the plan based on evaluating the applicability condition in context. For each applicable action, the definition is applied as described in the $apply operation of the ActivityDefinition resource, and the resulting resource is added as an activity to the CarePlan. The result effectively represents a proposed set of activities, and it is up to the caller to determine whether and how those activities are actually carried out.
 
 ### $care-gaps
 
@@ -74,7 +92,17 @@ The effect of invoking this operation is to gather the data required to perform 
 
 ### $data-requirements
 
-[Operation Definition](http://hl7.org/fhir/OperationDefinition/Measure-data-requirements)
+[Library Operation Definition](http://hl7.org/fhir/OperationDefinition/Library-data-requirements)
+
+`[base]/$data-requirements`
+
+`[base]/Library/[id]/$data-requirements`
+
+[Examples]()
+
+The effect of invoking this operation is to determine the aggregate set of data requirements and dependencies for a given target resource. The result is a Library resource with a type of module-definition that contains all the parameter definitions and data requirements of the target resource and any libraries referenced by it.
+
+[Measure Operation Definition](http://hl7.org/fhir/OperationDefinition/Measure-data-requirements)
 
 `[base]/Measure/[id]/$data-requirements`
 
@@ -106,15 +134,9 @@ The effect of invoking this operation is to calculate the measure for the given 
 
 The effect of invoking this operation is that the submitted data is posted to the receiving system and can be used for subsequent calculation of the relevant quality measure. 
 
-## MeasureReport Operations
+## Risk Adjustment Operations
 
-### $extract-line-list-data
-
-`[base]/MeasureReport/$extract-line-list-data`
-
-[Examples]()
-
-The effect of invoking this operation is to retrieve line list data related to patients with a particular chronic disease given the data elements contained in the MeasureReport.
+The following operations are defined in the [Risk Adjustment Implementation Guide](http://hl7.org/fhir/us/davinci-ra).
 
 ### $report
 
@@ -126,33 +148,9 @@ The effect of invoking this operation is to retrieve line list data related to p
 
 The effect of invoking this operation returns a [Risk Adjustment Coding Gap Report Bundle](https://build.fhir.org/ig/HL7/davinci-ra/StructureDefinition-ra-measurereport-bundle.html) if matching risk adjustment coding gap reports were found for a patient. This bundle will contain a patient entry and zero or more entries of risk adjustment coding gap reports. 
 
-## Observation Operations
+## Structured Data Capture Operations
 
-### $transform
-
-TODO
-
-[Operation Definition]()
-
-[Examples]()
-
-Transforms an input set of Observations given a concept map by adding mapping codes to the Observations.
-
-## PlanDefinition Operations
-
-### $apply
-
-[Operation Definition](http://hl7.org/fhir/OperationDefinition/PlanDefinition-apply)
-
-`[base]/PlanDefinition/$apply`
-
-`[base]/PlanDefinition/[id]/$apply`
-
-[Examples]()
-
-The result of this operation is a CarePlan or RequestGroup resource. The RequestGroup will have actions for each of the applicable actions in the plan based on evaluating the applicability condition in context. For each applicable action, the definition is applied as described in the $apply operation of the ActivityDefinition resource, and the resulting resource is added as an activity to the CarePlan. The result effectively represents a proposed set of activities, and it is up to the caller to determine whether and how those activities are actually carried out.
-
-## Questionnaire Operations
+The following operations are defined in the [Structured Data Capture Implementation Guide](http://hl7.org/fhir/uv/sdc).
 
 ### $extract
 
@@ -166,15 +164,12 @@ The result of this operation is a CarePlan or RequestGroup resource. The Request
 
 The effect of invoking this operation takes a completed QuestionnaireResponse and converts it to a FHIR resource or Bundle of resources by using metadata embedded in the Questionnaire the QuestionnaireResponse is based on. The extracted resources might include Observations, MedicationStatements and other standard FHIR resources which can then be shared and manipulated. When invoking the $extract operation, care should be taken that the submitted QuestionnaireResponse is itself valid. If not, the extract operation could fail (with appropriate OperationOutcomes) or, more problematic, might succeed but provide incorrect output.
 
-## Standalone Operations
+### $transform
 
-### $cql
+TODO
 
-[Operation Definition](http://hl7.org/fhir/uv/cpg/OperationDefinition/cpg-cql)
-
-`[base]/$cql`
+[Operation Definition]()
 
 [Examples]()
 
-The effect of invoking this operation is to evaluate a CQL expression. The result of evaluating the given expression, returned as a FHIR type, either a resource, or a FHIR-defined type corresponding to the CQL return type. If the result is a List of resources, the result will be a Bundle. If the result is a CQL system-defined or FHIR-defined type, the result is returned as a Parameters resource.
-
+Transforms an input set of Observations given a concept map by adding mapping codes to the Observations.
