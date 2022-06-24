@@ -2,7 +2,7 @@
 
 ### $process-message-bundle
 
-_This operation is an extension of the base [$process-message](http://hl7.org/fhir/OperationDefinition/MessageHeader-process-message) operation found in the [FHIR Clinical Reasoning Module](https://hl7.org/fhir/clinicalreasoning-module.html)_
+_This operation is an extension of the base [$process-message](http://hl7.org/fhir/OperationDefinition/MessageHeader-process-message) operation defined in the [FHIR Clinical Reasoning Module](https://hl7.org/fhir/clinicalreasoning-module.html)_
 
 `[base]/$process-message-bundle`
 
@@ -24,7 +24,7 @@ The following operations are defined in the [Clinical Practice Guideline Impleme
 
 ### $apply
 
-_This operation is an extension of the base [$apply](http://hl7.org/fhir/OperationDefinition/PlanDefinition-apply) operation found in the [FHIR Clinical Reasoning Module](https://hl7.org/fhir/clinicalreasoning-module.html)_
+_This operation is an extension of the base [$apply](http://hl7.org/fhir/OperationDefinition/PlanDefinition-apply) operation defined in the [FHIR Clinical Reasoning Module](https://hl7.org/fhir/clinicalreasoning-module.html)_
 
 [PlanDefinition Operation Definition](http://hl7.org/fhir/uv/cpg/OperationDefinition/cpg-plandefinition-apply)
 
