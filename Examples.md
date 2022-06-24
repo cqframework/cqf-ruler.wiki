@@ -10,6 +10,10 @@
 
 ## Clinical Practice Guideline Examples
 
+### $apply
+
+
+
 ### $cql
 
 
