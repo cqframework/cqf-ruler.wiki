@@ -44,14 +44,14 @@
 {
   "resourceType": "Parameters",
   "parameter": [
-      {
-          "name": "value",
-          "valueString": "25"
-      },
-      {
-          "name": "resultType",
-          "valueString": "Integer"
-      }
+    {
+      "name": "value",
+      "valueString": "25"
+    },
+    {
+      "name": "resultType",
+      "valueString": "Integer"
+    }
   ]
 }
 ```
@@ -149,7 +149,19 @@
 <summary>Response</summary>
 
 ```
-TODO
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "value",
+      "valueString": "[]"
+    },
+    {
+      "name": "resultType",
+      "valueString": "List"
+    }
+  ]
+}
 ```
 
 </details>
@@ -263,16 +275,16 @@ TODO
 {
   "resourceType": "Parameters",
   "parameter": [
-      {
-          "name": "value",
-          "valueString": "true"
-      },
-      {
-          "name": "resultType",
-          "valueString": "Boolean"
-      }
+    {
+      "name": "value",
+      "valueString": "true"
+    },
+    {
+      "name": "resultType",
+      "valueString": "Boolean"
+    }
   ]
-}
+}    
 ```
 
 </details>
@@ -317,14 +329,14 @@ TODO
 {
   "resourceType": "Parameters",
   "parameter": [
-      {
-          "name": "value",
-          "valueString": "2019"
-      },
-      {
-          "name": "resultType",
-          "valueString": "Integer"
-      }
+    {
+      "name": "value",
+      "valueString": "2019"
+    },
+    {
+      "name": "resultType",
+      "valueString": "Integer"
+    }
   ]
 }
 ```
@@ -466,125 +478,125 @@ Request:
   "resourceType": "Bundle",
   "type": "collection",
   "entry": [
-      {
-          "fullUrl": "http://localhost:8080/fhirPatient",
-          "resource": {
-              "resourceType": "Parameters",
-              "id": "Patient",
-              "parameter": [
-                  {
-                      "name": "value",
-                      "valueString": "null"
-                  },
-                  {
-                      "name": "resultType",
-                      "valueString": "Null"
-                  }
-              ]
+    {
+      "fullUrl": "http://localhost:8080/fhirPatient",
+      "resource": {
+        "resourceType": "Parameters",
+        "id": "Patient",
+        "parameter": [
+          {
+            "name": "value",
+            "valueString": "null"
+          },
+          {
+            "name": "resultType",
+            "valueString": "Null"
           }
-      },
-      {
-          "fullUrl": "http://localhost:8080/fhirsimpleBooleanExpression",
-          "resource": {
-              "resourceType": "Parameters",
-              "id": "simpleBooleanExpression",
-              "parameter": [
-                  {
-                      "name": "value",
-                      "valueString": "true"
-                  },
-                  {
-                      "name": "resultType",
-                      "valueString": "Boolean"
-                  }
-              ]
-          }
-      },
-      {
-          "fullUrl": "http://localhost:8080/fhirobservationRetrieve",
-          "resource": {
-              "resourceType": "Parameters",
-              "id": "observationRetrieve",
-              "parameter": [
-                  {
-                      "name": "value",
-                      "valueString": "[]"
-                  },
-                  {
-                      "name": "resultType",
-                      "valueString": "EmptyList"
-                  }
-              ]
-          }
-      },
-      {
-          "fullUrl": "http://localhost:8080/fhirobservationHasCode",
-          "resource": {
-              "resourceType": "Parameters",
-              "id": "observationHasCode",
-              "parameter": [
-                  {
-                      "name": "value",
-                      "valueString": "true"
-                  },
-                  {
-                      "name": "resultType",
-                      "valueString": "Boolean"
-                  }
-              ]
-          }
-      },
-      {
-          "fullUrl": "http://localhost:8080/fhirInitial Population",
-          "resource": {
-              "resourceType": "Parameters",
-              "id": "Initial Population",
-              "parameter": [
-                  {
-                      "name": "value",
-                      "valueString": "true"
-                  },
-                  {
-                      "name": "resultType",
-                      "valueString": "Boolean"
-                  }
-              ]
-          }
-      },
-      {
-          "fullUrl": "http://localhost:8080/fhirDenominator",
-          "resource": {
-              "resourceType": "Parameters",
-              "id": "Denominator",
-              "parameter": [
-                  {
-                      "name": "value",
-                      "valueString": "true"
-                  },
-                  {
-                      "name": "resultType",
-                      "valueString": "Boolean"
-                  }
-              ]
-          }
-      },
-      {
-          "fullUrl": "http://localhost:8080/fhirNumerator",
-          "resource": {
-              "resourceType": "Parameters",
-              "id": "Numerator",
-              "parameter": [
-                  {
-                      "name": "value",
-                      "valueString": "true"
-                  },
-                  {
-                      "name": "resultType",
-                      "valueString": "Boolean"
-                  }
-              ]
-          }
+        ]
       }
+    },
+    {
+      "fullUrl": "http://localhost:8080/fhirsimpleBooleanExpression",
+      "resource": {
+        "resourceType": "Parameters",
+        "id": "simpleBooleanExpression",
+        "parameter": [
+          {
+            "name": "value",
+            "valueString": "true"
+          },
+          {
+            "name": "resultType",
+            "valueString": "Boolean"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://localhost:8080/fhirobservationRetrieve",
+      "resource": {
+        "resourceType": "Parameters",
+        "id": "observationRetrieve",
+        "parameter": [
+          {
+            "name": "value",
+            "valueString": "[]"
+          },
+          {
+            "name": "resultType",
+            "valueString": "EmptyList"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://localhost:8080/fhirobservationHasCode",
+    "resource": {
+        "resourceType": "Parameters",
+        "id": "observationHasCode",
+        "parameter": [
+          {
+            "name": "value",
+            "valueString": "true"
+          },
+          {
+            "name": "resultType",
+            "valueString": "Boolean"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://localhost:8080/fhirInitial Population",
+      "resource": {
+        "resourceType": "Parameters",
+        "id": "Initial Population",
+        "parameter": [
+          {
+            "name": "value",
+            "valueString": "true"
+          },
+          {
+            "name": "resultType",
+            "valueString": "Boolean"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://localhost:8080/fhirDenominator",
+      "resource": {
+        "resourceType": "Parameters",
+        "id": "Denominator",
+        "parameter": [
+          {
+            "name": "value",
+            "valueString": "true"
+          },
+          {
+            "name": "resultType",
+            "valueString": "Boolean"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://localhost:8080/fhirNumerator",
+      "resource": {
+        "resourceType": "Parameters",
+        "id": "Numerator",
+        "parameter": [
+          {
+            "name": "value",
+            "valueString": "true"
+          },
+          {
+            "name": "resultType",
+            "valueString": "Boolean"
+          }
+        ]
+      }
+    }
   ]
 }
 ```
