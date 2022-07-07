@@ -36,7 +36,7 @@ If using VS Code, the Sonarlint plugin will be suggested to help detect issues e
 
 The `cqf-ruler-test` project provides scaffolding for unit and integration tests. Contributed code should generally have good test coverage, though a formal standard has not yet been established. See the [example plugin](https://github.com/DBCG/cqf-ruler/tree/master/example/src/test/java/com/example) for a demonstration of basic integration tests.
 
-The extended test integration class  `RestIntegrationTest` has database reset method with annotation `@AfterAll`. Similarly `RestUnitTest` has database reset method with annotation `@AfterEach`. This it could be possible that tests residing in same suite will share resources. And in circumstances when it is necessary to execute individual tests with database reset we recommend extending `RestUnitTest`. For example, we separated measure evaluation with additional data test in `MeasureEvaluateAdditionalDataTest` which is extending `RestUnitTest`.
+The extended test integration class  `RestIntegrationTest` has database reset method with annotation `@AfterAll`. Similarly `RestUnitTest` has database reset method with annotation `@AfterEach`. This it could be possible that tests residing in same suite will share resources. And in circumstances when it is necessary to execute individual tests with the testing lifecycle set to `PER_METHOD`.
 
 Configuration settings for integration tests should be implemented in the `properties` element of the `SpringBootTest` annotation.
 
