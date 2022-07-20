@@ -58,114 +58,6 @@
 
 </details>
 
-#### Retrieve Expression
-
-<details closed>
-<summary>Load Resources</summary>
-
-`POST [base]`
-
-```
-{
-  "resourceType": "Bundle",
-  "type": "transaction",
-  "entry": [
-    {
-      "resource": {
-        "resourceType": "Patient",
-        "id": "SimplePatient",
-        "birthDate": "1995-01-01",
-        "gender": "female"
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Patient/SimplePatient"
-      }
-    },
-    {
-      "resource": {
-        "resourceType": "Observation",
-        "id": "SimpleObservation",
-        "status": "final",
-        "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "10524-7",
-              "display": "Microscopic observation [Identifier] in Cervix by Cyto stain"
-            }
-          ]
-        },
-        "value": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "10524-7",
-              "display": "Microscopic observation [Identifier] in Cervix by Cyto stain"
-            }
-          ]
-        },
-        "subject": {
-          "reference": "Patient/SimplePatient",
-          "type": "Patient"
-        },
-        "effectiveDateTime": "2019-11-01T00:00:00"
-      },
-      "request": {
-        "method": "PUT",
-        "url": "Observation/SimpleObservation"
-      }
-    }
-  ]
-}
-```
-
-</details>
-
-<details closed>
-<summary>Request</summary>
-
-`POST [base]/$cql`
-
-```
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    {
-      "name": "subject",
-      "valueString": "Patient/SimplePatient"
-    },
-    {
-      "name": "expression",
-      "valueString": "[Observation] Obs where Obs.status = 'final'"
-    }
-  ]
-}
-```
-
-</details>
-
-<details closed>
-<summary>Response</summary>
-
-```
-{
-  "resourceType": "Parameters",
-  "parameter": [
-    {
-      "name": "value",
-      "valueString": "[]"
-    },
-    {
-      "name": "resultType",
-      "valueString": "List"
-    }
-  ]
-}
-```
-
-</details>
-
 #### Referenced Library Expression
 
 <details closed>
@@ -475,127 +367,234 @@ Request:
 
 ```
 {
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "Patient",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SimplePatient",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2022-07-20T16:24:33.324-06:00",
+          "source": "#C0LLbJGJBhdZr5OC"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><table class=\"hapiPropertyTable\"><tbody><tr><td>Date of birth</td><td><span>01 January 1995</span></td></tr></tbody></table></div>"
+        },
+        "gender": "female",
+        "birthDate": "1995-01-01"
+      }
+    },
+    {
+      "name": "simpleBooleanExpression",
+      "valueBoolean": true
+    },
+    {
+      "name": "observationRetrieve",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "SimpleObservation",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2022-07-20T16:24:33.324-06:00",
+          "source": "#C0LLbJGJBhdZr5OC"
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "10524-7",
+              "display": "Microscopic observation [Identifier] in Cervix by Cyto stain"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/SimplePatient",
+          "type": "Patient"
+        },
+        "effectiveDateTime": "2019-11-01T00:00:00"
+      }
+    },
+    {
+      "name": "observationHasCode",
+      "valueBoolean": true
+    },
+    {
+      "name": "Initial Population",
+      "valueBoolean": true
+    },
+    {
+      "name": "Denominator",
+      "valueBoolean": true
+    },
+    {
+      "name": "Numerator",
+      "valueBoolean": true
+    }
+  ]
+}
+```
+</details>
+
+#### Library with In-line Code Example
+
+<details closed>
+<summary>CQL Source</summary>
+
+```
+library AsthmaTest version '1.0.0'
+
+using FHIR version '4.0.1'
+
+include FHIRHelpers version '4.0.1'
+
+codesystem "SNOMED": 'http://snomed.info/sct'
+
+code "Asthma": '195967001' from "SNOMED"
+
+context Patient
+
+define "Asthma Diagnosis":
+    [Condition: "Asthma"]
+
+define "Has Asthma Diagnosis":
+    exists("Asthma Diagnosis")
+```
+
+</details>
+
+<details closed>
+<summary>Load Resources</summary>
+
+`POST [base]`
+
+```
+{
   "resourceType": "Bundle",
-  "type": "collection",
+  "type": "transaction",
   "entry": [
     {
-      "fullUrl": "http://localhost:8080/fhirPatient",
       "resource": {
-        "resourceType": "Parameters",
-        "id": "Patient",
-        "parameter": [
-          {
-            "name": "value",
-            "valueString": "null"
-          },
-          {
-            "name": "resultType",
-            "valueString": "Null"
-          }
-        ]
+        "resourceType": "Patient",
+        "id": "SimplePatient",
+        "birthDate": "1995-01-01",
+        "gender": "female"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/SimplePatient"
       }
     },
     {
-      "fullUrl": "http://localhost:8080/fhirsimpleBooleanExpression",
       "resource": {
-        "resourceType": "Parameters",
-        "id": "simpleBooleanExpression",
-        "parameter": [
-          {
-            "name": "value",
-            "valueString": "true"
-          },
-          {
-            "name": "resultType",
-            "valueString": "Boolean"
-          }
-        ]
+        "resourceType": "Condition",
+        "id": "SimpleCondition",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "195967001",
+              "display": "Asthma"
+            }
+          ],
+          "text": "Asthma"
+        },
+        "subject": {
+          "reference": "Patient/SimplePatient"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/SimpleCondition"
       }
     },
     {
-      "fullUrl": "http://localhost:8080/fhirobservationRetrieve",
       "resource": {
-        "resourceType": "Parameters",
-        "id": "observationRetrieve",
-        "parameter": [
+        "resourceType": "Library",
+        "id": "AsthmaTest",
+        "url": "http://example.com/AsthmaTest",
+        "version": "1.0.0",
+        "name": "AsthmaTest",
+        "status": "draft",
+        "type": "logic-library",
+        "content": [
           {
-            "name": "value",
-            "valueString": "[]"
-          },
-          {
-            "name": "resultType",
-            "valueString": "EmptyList"
+            "contentType": "text/cql",
+            "data": "bGlicmFyeSBBc3RobWFUZXN0IHZlcnNpb24gJzEuMC4wJwoKdXNpbmcgRkhJUiB2ZXJzaW9uICc0LjAuMScKCmluY2x1ZGUgRkhJUkhlbHBlcnMgdmVyc2lvbiAnNC4wLjEnCgpjb2Rlc3lzdGVtICJTTk9NRUQiOiAnaHR0cDovL3Nub21lZC5pbmZvL3NjdCcKCmNvZGUgIkFzdGhtYSI6ICcxOTU5NjcwMDEnIGZyb20gIlNOT01FRCIKCmNvbnRleHQgUGF0aWVudAoKZGVmaW5lICJBc3RobWEgRGlhZ25vc2lzIjoKICAgIFtDb25kaXRpb246ICJBc3RobWEiXQoKZGVmaW5lICJIYXMgQXN0aG1hIERpYWdub3NpcyI6CiAgICBleGlzdHMoIkFzdGhtYSBEaWFnbm9zaXMiKQo="
           }
         ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Library/AsthmaTest"
+      }
+    }
+  ]
+}
+```
+
+</details>
+
+Request:
+
+`GET [base]/Library/AsthmaTest/$evaluate?subject=Patient/SimplePatient`
+
+<details closed>
+<summary>Response</summary>
+
+```
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "Patient",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SimplePatient",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2022-07-20T16:24:33.324-06:00",
+          "source": "#C0LLbJGJBhdZr5OC"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><table class=\"hapiPropertyTable\"><tbody><tr><td>Date of birth</td><td><span>01 January 1995</span></td></tr></tbody></table></div>"
+        },
+        "gender": "female",
+        "birthDate": "1995-01-01"
       }
     },
     {
-      "fullUrl": "http://localhost:8080/fhirobservationHasCode",
-    "resource": {
-        "resourceType": "Parameters",
-        "id": "observationHasCode",
-        "parameter": [
-          {
-            "name": "value",
-            "valueString": "true"
-          },
-          {
-            "name": "resultType",
-            "valueString": "Boolean"
-          }
-        ]
+      "name": "Asthma Diagnosis",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "SimpleCondition",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2022-07-20T16:43:50.392-06:00",
+          "source": "#fIwI0nB4fCzmH3Bg"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "195967001",
+              "display": "Asthma"
+            }
+          ],
+          "text": "Asthma"
+        },
+        "subject": {
+          "reference": "Patient/SimplePatient"
+        }
       }
     },
     {
-      "fullUrl": "http://localhost:8080/fhirInitial Population",
-      "resource": {
-        "resourceType": "Parameters",
-        "id": "Initial Population",
-        "parameter": [
-          {
-            "name": "value",
-            "valueString": "true"
-          },
-          {
-            "name": "resultType",
-            "valueString": "Boolean"
-          }
-        ]
-      }
-    },
-    {
-      "fullUrl": "http://localhost:8080/fhirDenominator",
-      "resource": {
-        "resourceType": "Parameters",
-        "id": "Denominator",
-        "parameter": [
-          {
-            "name": "value",
-            "valueString": "true"
-          },
-          {
-            "name": "resultType",
-            "valueString": "Boolean"
-          }
-        ]
-      }
-    },
-    {
-      "fullUrl": "http://localhost:8080/fhirNumerator",
-      "resource": {
-        "resourceType": "Parameters",
-        "id": "Numerator",
-        "parameter": [
-          {
-            "name": "value",
-            "valueString": "true"
-          },
-          {
-            "name": "resultType",
-            "valueString": "Boolean"
-          }
-        ]
-      }
+      "name": "Has Asthma Diagnosis",
+      "valueBoolean": true
     }
   ]
 }
