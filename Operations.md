@@ -162,6 +162,18 @@ The following operations are defined in the [Risk Adjustment Implementation Guid
 
 The effect of invoking this operation returns a [Risk Adjustment Coding Gap Report Bundle](https://build.fhir.org/ig/HL7/davinci-ra/StructureDefinition-ra-measurereport-bundle.html) if matching risk adjustment coding gap reports were found for a patient. This bundle will contain a patient entry and zero or more entries of risk adjustment coding gap reports. 
 
+### $evaluate-risk-condition-category
+
+_**Note that this operation is a proof of concept and the specification is subject to change**_
+
+[Operation Definition](http://hl7.org/fhir/us/davinci-ra/OperationDefinition/evaluate-risk-condition-category)
+
+`[base]/Measure/$evaluate-risk-condition-category`
+
+[Examples](https://github.com/DBCG/cqf-ruler/wiki/Examples#report)
+
+The effect of invoking this operation returns a [Risk Adjustment Coding Gap Report Bundle](https://build.fhir.org/ig/HL7/davinci-ra/StructureDefinition-ra-measurereport-bundle.html) with a [Risk Adjustment Coding Gap Report](https://build.fhir.org/ig/HL7/davinci-ra/StructureDefinition-ra-measurereport.html) for each patient as the included resource.
+
 ## Structured Data Capture Operations
 
 The following operations are defined in the [Structured Data Capture Implementation Guide](http://hl7.org/fhir/uv/sdc).
