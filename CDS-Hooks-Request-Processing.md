@@ -2,9 +2,9 @@ The [CDS Hooks](http://cds-hooks.org) API offers a standardized request pattern 
 
 The cqf-ruler currently supports the following hooks:
 
-- [patient-view](http://cds-hooks.org/#patient-view)
-- [order-review](http://cds-hooks.org/#order-review)
-- [order-sign](http://cds-hooks.org/#order-sign)
+- [patient-view](https://cds-hooks.org/hooks/patient-view)
+- [order-select](https://cds-hooks.org/hooks/order-select/)
+- [order-sign](https://cds-hooks.org/hooks/order-sign)
 
 ## Usage
 
