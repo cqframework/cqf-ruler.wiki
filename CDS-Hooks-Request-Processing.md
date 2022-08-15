@@ -2,9 +2,9 @@ The [CDS Hooks](http://cds-hooks.org) API offers a standardized request pattern 
 
 The cqf-ruler currently supports the following hooks:
 
-- [medication-prescribe](http://cds-hooks.org/#medication-prescribe)
 - [patient-view](http://cds-hooks.org/#patient-view)
-- [order-review](http://cds-hooks.org/#order-review)(TODO)
+- [order-review](http://cds-hooks.org/#order-review)
+- [order-sign](http://cds-hooks.org/#order-sign)
 
 ## Usage
 
@@ -15,208 +15,31 @@ The cqf-ruler currently supports the following hooks:
 
 ## PlanDefinition to CarePlan to CDS Cards
 
-In previous implementations for CDS Hooks request resolution, standardized CQL expressions were used to populate the CDS Card elements. That approach does not scale for more complex operations where multiple cards are returned. In an effort to provide more robust support for CDS Hooks requests, the request's PlanDefinition will go through a specialized $apply operation, which predominately uses the RequestGroup reference within a CarePlan to store CDS Card elements. The table below identifies which elements from the PlanDefinition are mapped to CDS Card elements, some of which may be dynamically resolved using dynamicValues (use the path value in the right-most column to specify which element to resolve) or an ActivityDefinition $apply operation.
+In previous implementations for CDS Hooks request resolution, standardized CQL expressions were used to populate the CDS Card elements. That approach does not scale for more complex operations where multiple cards are returned. In an effort to provide more robust support for CDS Hooks requests, the request's PlanDefinition will go through a specialized $apply operation. The table below identifies which elements from the PlanDefinition are mapped to CDS Card elements, some of which may be dynamically resolved using dynamicValues (use the path value in the right-most column to specify which element to resolve) or an ActivityDefinition $apply operation.
 
-\* For CarePlan: activity.reference == RequestGroup
-
-| PlanDefinition                                   | CarePlan                                       | CDS Card                 | Dynamic | Path               |
-| --------------------------------------------------- | ---------------------------------------------- | ------------------------ | ------- | ------------------ |
-| action.title                                        | RequestGroup.action.title                      | summary                  | No      | N/A                |
-| action.dynamicValue                                 | RequestGroup.action.title                      | summary                  | Yes     | action.title       |
-| action.description                                  | RequestGroup.action.description                | detail                   | No      | N/A                |
-| action.dynamicValue                                 | RequestGroup.action.description                | detail                   | Yes     | action.description |
-| action.dynamicValue                                 | RequestGroup.action.extension.valueString      | indicator                | Yes     | action.extension   |
-| action.documentation.display                        | RequestGroup.action.documentation.display      | source.label             | No      | N/A                |
-| action.documentation.url                            | RequestGroup.action.documentation.url          | source.url               | No      | N/A                |
-| action.documentation.document.url                   | RequestGroup.action.documentation.document.url | source.label             | No      | N/A                |
-| action.label                                        | RequestGroup.action.label                      | suggestions.label        | No      | N/A                |
-| TODO                                                | TODO                                           | suggestions.uuid         | No      | N/A                |
-| action.type                                         | RequestGroup.action.type                       | suggestions.actions.type | No      | N/A                |
-| action.definition -> ActivityDefinition.description | RequestGroup.action.resource.display           | suggestions.actions.description | No      | N/A                |
-| action.definition -> ActivityDefinition $apply      | RequestGroup.action.resource.reference         | suggestions.actions.resource | Yes      | N/A                |
+| PlanDefinition                                   | CDS Card                 | Dynamic | Path               |
+| -------------------------------------------------| ------------------------ | ------- | ------------------ |
+| action.title                                     | summary                  | No      | N/A                |
+| action.dynamicValue                              | summary                  | Yes     | action.title       |
+| action.description                               | detail                   | No      | N/A                |
+| action.dynamicValue                              | detail                   | Yes     | action.description |
+| action.dynamicValue                              | indicator                | Yes     | action.extension   |
+| action.selectionBehavior                         | selectionBehavior        | No      | N/A                |
+| action.documentation.display                     | source.label             | No      | N/A                |
+| action.documentation.url                         | source.url               | No      | N/A                |
+| action.documentation.document.url                | source.label             | No      | N/A                |
+| action.label                                     | suggestions.label        | No      | N/A                |
+| action.type                                      | suggestions.actions.type | No      | N/A                |
+| action.definition -> ActivityDefinition.description | suggestions.actions.description | No      | N/A                |
+| action.definition -> ActivityDefinition $apply      | suggestions.actions.resource | Yes      | N/A                |
 | relatedArtifact.display                             | RequestGroup.extension.valueAttachment.title   | links.label                | No      | N/A                   |
-| relatedArtifact.url                                 | RequestGroup.extension.valueAttachment.url     | links.url                    | No      | N/A                   |
-| relatedArtifact.extension.valueString                                 | RequestGroup.extension.valueAttachment.extension.valueString     | links.type                    | No      | N/A                   |
+| relatedArtifact.url                              | links.url                    | No      | N/A                   |
+| relatedArtifact.extension.valueString             RequestGroup.extension.valueAttachment.extension.valueString    | links.type                    | No      | N/A                   |
 
-## Example Using the CDS Hooks Sandbox
+### Currently Unsupported Elements
 
-### Run CDC Opioid Guidance from CDS Sandbox
-
-- Visit <http://sandbox.cds-hooks.org>
-- Change Patient to Patient-12214
-  - If the Patient is not present in the default FHIR Server, you'll need to load it.
-  - PUT the following Patient and MedicationOrder in the default FHIR Server
-
-    ```json
-    {
-        "resourceType": "Patient",
-        "id": "Patient-12214",
-        "meta": {
-          "versionId": "1",
-          "lastUpdated": "2017-07-17T16:34:10.814+00:00"
-        },
-        "text": {
-          "status": "generated",
-          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><div class=\"hapiHeaderText\">2 <b>N GERIATRIC </b>Jr</div><table class=\"hapiPropertyTable\"><tbody><tr><td>Identifier</td><td>7f3672feb3b54789953e012d8aef5246</td></tr><tr><td>Address</td><td><span>202 Burlington Rd. </span><br/><span>Bedford </span><span>MA </span></td></tr><tr><td>Date of birth</td><td><span>07 May 1946</span></td></tr></tbody></table></div>"
-        },
-        "extension": [
-          {
-            "url": "http://hl7.org/fhir/StructureDefinition/us-core-race",
-            "valueCodeableConcept": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/v3/Race",
-                  "code": "2106-3",
-                  "display": "White"
-                }
-              ]
-            }
-          },
-          {
-            "url": "http://hl7.org/fhir/StructureDefinition/us-core-ethnicity",
-            "valueCodeableConcept": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/v3/Ethnicity",
-                  "code": "2186-5",
-                  "display": "Not Hispanic or Latino"
-                }
-              ]
-            }
-          },
-          {
-            "url": "http://hl7.org/fhir/StructureDefinition/us-core-religion",
-            "valueCodeableConcept": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/v3/ReligiousAffiliation",
-                  "code": "1007",
-                  "display": "Atheism"
-                }
-              ]
-            }
-          }
-        ],
-        "identifier": [
-          {
-            "use": "official",
-            "type": {
-              "coding": [
-                {
-                  "system": "http://hl7.org/fhir/identifier-type",
-                  "code": "SB",
-                  "display": "Social Beneficiary Identifier"
-                }
-              ],
-              "text": "Michigan Common Key Service Identifier"
-            },
-            "system": "http://mihin.org/fhir/cks",
-            "value": "7f3672feb3b54789953e012d8aef5246"
-          }
-        ],
-        "active": false,
-        "name": [
-          {
-            "family": "N Geriatric",
-            "given": [
-              "2"
-            ],
-            "suffix": [
-              "Jr"
-            ]
-          }
-        ],
-        "telecom": [
-          {
-            "system": "phone",
-            "value": "586-555-7576",
-            "use": "home"
-          },
-          {
-            "system": "phone",
-            "value": "586-555-0297",
-            "use": "work"
-          },
-          {
-            "extension": [
-              {
-                "url": "http://hl7.org/fhir/StructureDefinition/us-core-direct",
-                "valueBoolean": true
-              }
-            ],
-            "system": "email",
-            "value": "2.N.Geriatric@direct.mihintest.org",
-            "use": "home"
-          }
-        ],
-        "gender": "male",
-        "birthDate": "1946-05-07",
-        "address": [
-          {
-            "line": [
-              "202 Burlington Rd."
-            ],
-            "city": "Bedford",
-            "state": "MA",
-            "postalCode": "01730"
-          }
-        ]
-      }
-    ```
-
-    ```json
-    {
-      "resourceType": "MedicationOrder",
-      "id": "medrx001",
-      "dateWritten": "2017-05-05",
-      "status": "draft",
-      "patient": {
-        "reference": "Patient/Patient-12214"
-      },
-      "medicationCodeableConcept": {
-        "coding": [
-          {
-            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
-            "code": "197696"
-          }
-        ]
-      },
-      "dosageInstruction": [
-        {
-          "text": "Take 40mg three times daily",
-          "timing": {
-            "repeat": {
-              "frequency": 3,
-              "frequencyMax": 3,
-              "period": 1,
-              "unit": "d"
-            }
-          },
-          "asNeededBoolean": false,
-          "doseQuantity": {
-            "value": 40,
-            "unit": "mg",
-            "system": "http://unitsofmeasure.org",
-            "code": "mg"
-          }
-        }
-      ],
-      "dispenseRequest": {
-        "quantity": {
-          "value": 3000,
-          "unit": "mg",
-          "system": "http://unitsofmeasure.org",
-          "code": "mg"
-        }
-      }
-    }
-    ```
-
-- Click Add CDS Service from the CDS Services dropdown
-  - Use the following discovery endpoint:
-    `https://cloud.alphora.com/sandbox/r4/cqm/cds-services`
-
-- Click the Rx View button
-- If not already selected, click on the `cdc-opioid-guidance` service in the CDS Service Exchange view
-- Select a medication in the Rx View
-  - Try Oxycodone Hydrochloride 10 mg for a warning or Oxycodone Hydrochloride 5 mg for success.
+- Card.uuid
+- Card.overrideReasons
+- Card.source.topic
+- Card.suggestions.uuid
+- Card.links.appContext
