@@ -1,4 +1,4 @@
-The [CDS Hooks](http://cds-hooks.org) API offers a standardized request pattern to invoke [clinical decision support](http://hl7.org/fhir/clinicalreasoning-module.html).
+The [CDS Hooks](https://cds-hooks.org) API offers a standardized request pattern to invoke [clinical decision support](http://hl7.org/fhir/clinicalreasoning-module.html).
 
 The cqf-ruler currently supports the following hooks:
 
