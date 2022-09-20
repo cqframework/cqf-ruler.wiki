@@ -3,7 +3,7 @@ The PlanDefinition [$apply](http://hl7.org/fhir/plandefinition-operations.html#a
 ## Usage
 
 - Locally
-  - Load the PlanDefinition and any resources it references.
+  - Load the PlanDefinition and any resources it references. This includes Libraries, ValueSets and any other knowledge artifact content.
   - Make request:
 
     <http://localhost:8080/fhir/PlanDefinition/ID/$apply>
