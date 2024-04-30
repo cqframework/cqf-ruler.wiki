@@ -18,12 +18,12 @@ The following example screening measures can be found in the [Quality Measure Im
 
 ### Breast Cancer Screening (EXM125)
 
-For reference: [CQL Source](https://raw.githubusercontent.com/HL7/cqf-measures/master/cql/EXM125.cql)
+For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/input/cql/EXM125.cql)
 
 Steps to run:
 
-1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/resources/library/library-exm125-FHIR.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
-1. Load the [FHIR Measure](https://github.com/HL7/cqf-measures/blob/master/resources/measure/measure-exm125-FHIR.json) resource.
+1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/input/resources/Library-EXM125.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
+1. Load the [FHIR Measure](https://github.com/HL7/cqf-measures/blob/master/input/resources/measure-exm125-FHIR.json) resource.
 1. Load necessary terminology (CodeSystems and ValueSets - may be provided upon request)
 1. Load test data (resources associated with test patients - may be provided upon request)
 1. Run the measure using the request format outlined above. For example the following is a request for a patient-level evaluation:
@@ -34,12 +34,12 @@ TODO: Add link to test in the test suite repository when added
 
 ### Colorectal Cancer Screening (EXM130)
 
-For reference: [CQL Source](https://raw.githubusercontent.com/HL7/cqf-measures/master/cql/EXM130.cql)
+For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/input/cql/EXM130.cql)
 
 Steps to run:
 
-1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/resources/library/library-exm130-FHIR.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
-1. Load the [FHIR Measure](https://github.com/HL7/cqf-measures/blob/master/resources/measure/measure-exm130-FHIR.json) resource.
+1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/input/resources/Library-EXM130.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
+1. Load the [FHIR Measure](https://github.com/HL7/cqf-measures/blob/master/input/resources/measure-exm130-FHIR.json) resource.
 1. Load necessary terminology (CodeSystems and ValueSets - may be provided upon request)
 1. Load test data (resources associated with test patients - may be provided upon request)
 1. Run the measure using the request format outlined above. For example the following is a request for a practitioner-level (patient-list) evaluation:
@@ -50,12 +50,12 @@ TODO: Add link to test in the test suite repository when added
 
 ### Cervical Cancer Screening (EXM124)
 
-For reference: [CQL Source](https://raw.githubusercontent.com/HL7/cqf-measures/master/cql/EXM124.cql)
+For reference: [CQL Source](https://github.com/HL7/cqf-measures/blob/master/input/cql/EXM124.cql)
 
 Steps to run:
 
-1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/resources/library/library-exm124-FHIR.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
-1. Load the [FHIR Measure](https://github.com/HL7/cqf-measures/blob/master/resources/measure/measure-exm124-FHIR.json) resource.
+1. Load the [FHIR Library](https://github.com/HL7/cqf-measures/blob/master/input/resources/Library-EXM124.json) resource. If you need guidance on how to load resources, refer to the [Resource Loading](https://github.com/DBCG/cqf-ruler/wiki/Resource-Loading) section of this wiki.
+1. Load the [FHIR Measure](https://github.com/HL7/cqf-measures/blob/master/input/resources/measure-exm124-FHIR.json) resource.
 1. Load necessary terminology (CodeSystems and ValueSets - may be provided upon request)
 1. Load test data (resources associated with test patients - may be provided upon request)
 1. Run the measure using the request format outlined above. For example the following is a request for a practitioner-level (patient-list) evaluation:
